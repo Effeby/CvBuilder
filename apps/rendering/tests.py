@@ -274,7 +274,34 @@ class SeedTemplatesTests(TestCase):
                 self.assertIn("Prénom", rendered)
                 self.assertIn("Nom", rendered)
                 self.assertIn("2022", rendered)
+                self.assertIn("cv-page-frame", rendered)
+                if version.template.slug == "moderne":
+                    self.assertIn("page-background", rendered)
+                    self.assertIn("position: fixed", version.css_source)
                 self.assertTrue(render_cv_pdf(cv).startswith(b"%PDF"))
+
+    def test_moderne_multi_page_pdf_and_fixed_background(self):
+        call_command("seed_demo", verbosity=0)
+        version = Template.objects.get(slug="moderne").latest_version()
+        data = validate_data({
+            **SAMPLE_DATA,
+            "experiences": [
+                {
+                    "role": f"Expérience {index}",
+                    "company": "Entreprise",
+                    "location": "Abidjan",
+                    "start": "2020",
+                    "end": "2024",
+                    "current": False,
+                    "bullets": [f"Responsabilité importante {index}"] * 3,
+                }
+                for index in range(1, 15)
+            ],
+        })
+        cv = make_cv(version, data=data)
+        pdf = render_cv_pdf(cv)
+        self.assertGreater(len(PdfReader(BytesIO(pdf)).pages), 1)
+        self.assertIn("position: fixed", version.css_source)
 
 
 class TemplateAdminPreviewTests(TestCase):
