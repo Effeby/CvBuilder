@@ -143,3 +143,4 @@ li { margin-bottom: 0.6mm; }
 .language strong { display: block; }
 .language span { color: #66758a; font-size: 8pt; }
 .side-item { margin: 0 0 2.5mm; font-size: 8.5pt; }
+.personal-details p { margin: 0 0 2mm; font-size: 8.5pt; overflow-wrap: anywhere; }

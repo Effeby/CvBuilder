@@ -14,7 +14,7 @@
 
 <table class="contact">
   <tr>
-    {% if b.address or b.city %}<td>{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}</td>{% endif %}
+    {% if b.address or b.city or b.location %}<td>{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}{% if b.location and not b.city %}{% if b.address %}, {% endif %}{{ b.location }}{% endif %}</td>{% endif %}
     {% if b.phone %}<td>{{ b.phone }}</td>{% endif %}
     {% if b.email %}<td>{{ b.email }}</td>{% endif %}
   </tr>
@@ -98,6 +98,18 @@
     </td>
 
     <td class="sidebar">
+      {% if b.birth_date or b.nationality or b.civil_status or b.driving_license or b.website or b.linkedin %}
+      <section class="side-section personal-details">
+        <h2>Informations</h2>
+        {% if b.birth_date %}<p><strong>Né(e) le</strong><br>{{ b.birth_date }}</p>{% endif %}
+        {% if b.nationality %}<p><strong>Nationalité</strong><br>{{ b.nationality }}</p>{% endif %}
+        {% if b.civil_status %}<p><strong>Situation</strong><br>{{ b.civil_status }}</p>{% endif %}
+        {% if b.driving_license %}<p><strong>Permis</strong><br>{{ b.driving_license }}</p>{% endif %}
+        {% if b.website|safe_url %}<p><strong>Site web</strong><br>{{ b.website|safe_url }}</p>{% endif %}
+        {% if b.linkedin|safe_url %}<p><strong>LinkedIn</strong><br>{{ b.linkedin|safe_url }}</p>{% endif %}
+      </section>
+      {% endif %}
+
       {% if "skills" in sections %}
       <section class="side-section">
         <h2>Compétences</h2>

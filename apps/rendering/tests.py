@@ -280,6 +280,25 @@ class SeedTemplatesTests(TestCase):
                     self.assertIn("position: fixed", version.css_source)
                 self.assertTrue(render_cv_pdf(cv).startswith(b"%PDF"))
 
+    def test_modern_template_renders_all_personal_fields(self):
+        call_command("seed_demo", verbosity=0)
+        version = Template.objects.get(slug="moderne").latest_version()
+        data = validate_data({
+            **SAMPLE_DATA,
+            "basics": {
+                **SAMPLE_DATA["basics"],
+                "birth_date": "1998-05",
+                "nationality": "Ivoirienne",
+                "civil_status": "Célibataire",
+                "driving_license": "B",
+                "website": "https://example.com",
+                "linkedin": "https://linkedin.com/in/example",
+            },
+        })
+        rendered = render_cv_html(make_cv(version, data=data))
+        for value in ("1998-05", "Ivoirienne", "Célibataire", "Permis", "B", "example.com", "linkedin.com"):
+            self.assertIn(value, rendered)
+
     def test_moderne_multi_page_pdf_and_fixed_background(self):
         call_command("seed_demo", verbosity=0)
         version = Template.objects.get(slug="moderne").latest_version()

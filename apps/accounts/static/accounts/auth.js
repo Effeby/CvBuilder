@@ -945,13 +945,18 @@ async function setupEditor() {
   }
 
   let liveSaveTimer = null;
-  document.querySelector(".editor-panel").addEventListener("input", () => {
+  function scheduleLivePreview() {
     if (liveSaveTimer) window.clearTimeout(liveSaveTimer);
     status.textContent = "Prévisualisation…";
     liveSaveTimer = window.setTimeout(async () => {
       await saveCv();
       status.textContent = "Aperçu à jour";
     }, 700);
+  }
+  document.querySelector(".editor-panel").addEventListener("input", scheduleLivePreview);
+  document.querySelector(".editor-panel").addEventListener("change", scheduleLivePreview);
+  document.querySelector(".editor-panel").addEventListener("click", (event) => {
+    if (event.target.closest(".add-section-item, .remove-item")) scheduleLivePreview();
   });
 
   document.querySelector("#editor-save").addEventListener("click", saveCv);
