@@ -39,7 +39,7 @@ SECTION_LABELS = {
         "languages": "Langues",
         "courses": "Cours",
         "interests": "Centres d’intérêt",
-        "present": "Aujourd’hui",
+        "present": "Actuel",
     },
     "en": {
         "summary": "Profile",

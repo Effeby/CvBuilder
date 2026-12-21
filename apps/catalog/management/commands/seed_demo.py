@@ -21,46 +21,49 @@ SCHEMA = {
     "hidden_sections": {"type": "sections", "choices": SECTIONS, "label": "Sections masquées"},
 }
 
+ORDER_STANDARD = ["summary", "skills", "experiences", "education", "languages", "certifications", "projects"]
+ORDER_MODERNE = ["summary", "experiences", "skills", "education", "languages", "projects", "certifications"]
+
 TEMPLATES = [
     {
         "slug": "classique",
         "name": "Classique",
         "sort_order": 1,
         "category": "classique",
-        "description": "Sobre et lisible, avec un bandeau de couleur en en-tête.",
-        "settings": {"primary_color": "#1F3A5F", "font": "Inter", "font_size": 11},
+        "description": "Nom centré, double filet et titres en gras : le CV sobre et lisible, sur une colonne.",
+        "settings": {"primary_color": "#111111", "font": "Merriweather", "font_size": 10.5, "section_order": ORDER_STANDARD},
     },
     {
         "slug": "moderne",
         "name": "Moderne",
         "sort_order": 2,
         "category": "moderne",
-        "description": "Titres affirmés, compétences en étiquettes, une seule colonne.",
-        "settings": {"primary_color": "#0F766E", "font": "Lato", "font_size": 10.5},
+        "description": "Bandeau de contact avec icônes, deux colonnes et frise verticale pour la formation et les compétences.",
+        "settings": {"primary_color": "#3D3D3D", "font": "Inter", "font_size": 10, "section_order": ORDER_MODERNE},
     },
     {
         "slug": "minimaliste",
         "name": "Minimaliste",
         "sort_order": 3,
         "category": "minimaliste",
-        "description": "Une mise en page épurée, idéale pour les profils sobres et actuels.",
-        "settings": {"primary_color": "#222222", "font": "Merriweather", "font_size": 10},
+        "description": "Titres de section prolongés d'un filet, dates alignées dans la marge gauche.",
+        "settings": {"primary_color": "#000000", "font": "Merriweather", "font_size": 10, "section_order": ORDER_STANDARD},
     },
     {
         "slug": "professionnel",
         "name": "Professionnel",
         "sort_order": 4,
         "category": "professionnel",
-        "description": "Structuré et rassurant, avec une identité forte pour les métiers exigeants.",
-        "settings": {"primary_color": "#2563EB", "font": "Inter", "font_size": 10.5},
+        "description": "Photo et coordonnées à icônes en en-tête, dates en colonne : structuré pour les métiers exigeants.",
+        "settings": {"primary_color": "#111111", "font": "Merriweather", "font_size": 10, "section_order": ORDER_STANDARD},
     },
     {
         "slug": "creatif",
         "name": "Créatif",
         "sort_order": 5,
         "category": "creatif",
-        "description": "Une présentation dynamique pour les designers et les métiers créatifs.",
-        "settings": {"primary_color": "#C2410C", "font": "Lato", "font_size": 10.5},
+        "description": "Nom en deux couleurs, bandeau noir et filets de couleur : une touche d'audace, une seule colonne.",
+        "settings": {"primary_color": "#E5A400", "font": "Inter", "font_size": 10, "section_order": ORDER_STANDARD},
     },
 ]
 
@@ -97,9 +100,8 @@ class Command(BaseCommand):
             html = (SEED_DIR / f"{spec['slug']}.html").read_text(encoding="utf-8")
             css = (SEED_DIR / f"{spec['slug']}.css").read_text(encoding="utf-8")
             defaults = {
-                **spec["settings"],
-                "section_order": SECTIONS,
                 "hidden_sections": [],
+                **spec["settings"],
             }
             latest = template.versions.filter(published_at__isnull=False).order_by("-version").first()
             unchanged = latest and (
@@ -135,71 +137,98 @@ class Command(BaseCommand):
     @staticmethod
     def _thumbnail(spec):
         width, height = 460, 620
-        image = Image.new("RGB", (width, height), "#F8FAFC")
+        image = Image.new("RGB", (width, height), "#FFFFFF")
         draw = ImageDraw.Draw(image)
         color = spec["settings"]["primary_color"]
         slug = spec["slug"]
+        ink, grey, soft = "#111111", "#8A8F98", "#D5D9DF"
+        serif = slug in {"classique", "minimaliste", "professionnel"}
 
         def font(size, bold=False):
-            candidates = [
-                "arialbd.ttf" if bold else "arial.ttf",
-                "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf",
-            ]
-            for name in candidates:
+            if serif:
+                names = ["DejaVuSerif-Bold.ttf" if bold else "DejaVuSerif.ttf", "timesbd.ttf" if bold else "times.ttf"]
+            else:
+                names = ["DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf", "arialbd.ttf" if bold else "arial.ttf"]
+            for name in names:
                 try:
                     return ImageFont.truetype(name, size)
                 except OSError:
                     continue
             return ImageFont.load_default()
 
-        if slug == "professionnel":
-            draw.rectangle((0, 0, 122, height), fill="#172033")
-            draw.rectangle((122, 0, width, 104), fill=color)
-        elif slug == "creatif":
-            draw.rectangle((0, 0, 150, height), fill=color)
+        def lines(x, y, count, right, step=16, thick=5):
+            for i in range(count):
+                draw.rectangle((x, y + i * step, right - (i % 3) * 36, y + i * step + thick), fill=soft)
+
+        def centered(text, y, fnt, fill):
+            w = draw.textlength(text, font=fnt)
+            draw.text(((width - w) / 2, y), text, fill=fill, font=fnt)
+
+        left, right = 40, width - 40
+        if slug == "classique":
+            centered("PRÉNOM NOM", 34, font(26, True), ink)
+            centered("Titre du CV", 72, font(14), grey)
+            draw.rectangle((left, 102, right, 106), fill=color)
+            draw.rectangle((left, 109, right, 110), fill=color)
+            y = 134
+            for title in ["Profil", "Compétences", "Expérience", "Formation"]:
+                draw.text((left, y), title, fill=ink, font=font(15, True))
+                lines(left, y + 28, 3, right)
+                y += 112
         elif slug == "minimaliste":
-            draw.rectangle((42, 42, width - 42, 46), fill=color)
-        else:
-            draw.rectangle((42, 42, width - 42, 145), fill=color)
-
-        if slug in {"professionnel", "creatif"}:
-            left = 168 if slug == "professionnel" else 168
-            top = 34
-        else:
-            left, top = 72, 68
-
-        name_y = 48 if slug not in {"professionnel", "creatif"} else 28
-        name_color = "#FFFFFF" if slug in {"professionnel", "creatif"} else "#1F2937"
-        if slug == "creatif":
-            name_y = 178
-            name_color = "#FFFFFF"
-        draw.text((left, name_y), "PRÉNOM NOM", fill=name_color, font=font(24, True))
-        role_y = name_y + 34
-        draw.text((left, role_y), "Titre professionnel", fill="#DDE8FF" if slug in {"professionnel", "creatif"} else color, font=font(14))
-
-        content_left = 168 if slug in {"professionnel", "creatif"} else 42
-        content_top = 178 if slug not in {"professionnel", "creatif"} else 124
-
-        for index, title in enumerate(["EXPÉRIENCE", "FORMATION", "COMPÉTENCES"]):
-            y = content_top + index * 132
-            draw.text((content_left, y), title, fill=color, font=font(15, True))
-            draw.line((content_left, y + 24, width - 42, y + 24), fill="#CBD5E1", width=2)
-            for line in range(3):
-                draw.rectangle(
-                    (content_left, y + 38 + line * 22, width - 82 - line * 18, y + 42 + line * 22),
-                    fill="#C7D2E0",
-                )
-
-        if slug == "creatif":
-            draw.ellipse((18, 38, 132, 152), fill="#FFFFFF")
-            draw.text((34, 58), "PHOTO", fill=color, font=font(14, True))
+            centered("PRÉNOM NOM", 30, font(26, True), ink)
+            centered("Titre du CV", 68, font(14), grey)
+            y = 126
+            for title in ["PROFIL", "EXPÉRIENCE", "FORMATION", "LANGUES"]:
+                draw.text((left, y), title, fill=ink, font=font(14, True))
+                tw = draw.textlength(title, font=font(14, True))
+                draw.line((left + tw + 10, y + 18, right, y + 18), fill=color, width=2)
+                draw.rectangle((left, y + 34, left + 52, y + 38), fill=grey)
+                lines(left + 80, y + 34, 3, right)
+                y += 112
         elif slug == "professionnel":
-            draw.ellipse((18, 24, 104, 110), fill="#FFFFFF")
-            draw.text((34, 44), "PHOTO", fill=color, font=font(12, True))
-        elif slug == "classique":
-            draw.rectangle((330, 68, 400, 138), fill="#FFFFFF")
+            draw.rectangle((left, 34, left + 92, 126), fill=soft)
+            draw.text((left + 118, 38), "PRÉNOM NOM", fill=ink, font=font(22, True))
+            draw.text((left + 118, 72), "Titre du CV", fill=grey, font=font(13))
+            for i in range(3):
+                draw.ellipse((left + 118, 100 + i * 16, left + 126, 108 + i * 16), fill=ink)
+                draw.rectangle((left + 138, 102 + i * 16, left + 260, 106 + i * 16), fill=soft)
+            y = 152
+            for title in ["Profil", "Expérience", "Formation", "Langues"]:
+                draw.text((left, y), title, fill=ink, font=font(14, True))
+                draw.line((left, y + 22, right, y + 22), fill=color, width=2)
+                draw.rectangle((left + 12, y + 34, left + 70, y + 38), fill=grey)
+                lines(left + 96, y + 34, 3, right)
+                y += 112
         elif slug == "moderne":
-            draw.rectangle((330, 68, 400, 138), fill="#E8F3F1")
+            draw.text((left, 32), "Prénom Nom", fill=ink, font=font(25, True))
+            draw.text((left, 70), "TITRE DU CV", fill=grey, font=font(11, True))
+            lines(left, 94, 2, 320)
+            draw.rectangle((left + 310, 30, right, 118), fill=soft)
+            draw.rectangle((left, 134, right, 190), fill=color)
+            for i in range(3):
+                draw.ellipse((left + 12, 144 + i * 14, left + 20, 152 + i * 14), fill="#FFFFFF")
+                draw.rectangle((left + 36, 146 + i * 14, left + 150, 150 + i * 14), fill="#FFFFFF")
+            split = 268
+            draw.line((split, 214, split, 570), fill="#3D3D3D", width=2)
+            for title, x, y in [("EXPÉRIENCE", left, 212), ("INTÉRÊTS", left, 420), ("COMPÉTENCES", split + 16, 212), ("FORMATION", split + 16, 348), ("LANGUES", split + 16, 470)]:
+                draw.text((x, y), title, fill=ink, font=font(13, True))
+                if x > left:
+                    draw.rectangle((split - 5, y + 2, split + 5, y + 12), fill="#3D3D3D")
+                lines(x, y + 26, 4 if x == left else 3, split - 20 if x == left else right)
+        else:
+            draw.text((left, 30), "PRÉNOM", fill=ink, font=font(26, True))
+            pw = draw.textlength("PRÉNOM ", font=font(26, True))
+            draw.text((left + pw, 30), "NOM", fill=color, font=font(26, True))
+            draw.text((left, 68), "Titre du CV", fill=grey, font=font(15))
+            draw.rectangle((left, 104, right, 124), fill="#000000")
+            draw.rectangle((left + 8, 112, left + 280, 116), fill="#FFFFFF")
+            y = 140
+            for title in ["Profil", "Expérience", "Formation", "Langues"]:
+                draw.text((left, y), title, fill=ink, font=font(15))
+                draw.line((left, y + 24, right, y + 24), fill=color, width=2)
+                lines(left, y + 36, 3, right)
+                y += 112
 
         output = BytesIO()
         image.save(output, format="PNG", optimize=True)

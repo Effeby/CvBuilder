@@ -1,33 +1,21 @@
-@page { size: A4; margin: 0; }
-body { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #263244; font-family: var(--font), "Helvetica Neue", Arial, sans-serif; font-size: var(--font-size); line-height: 1.42; }
-.header { display: table; width: 100%; box-sizing: border-box; min-height: 48mm; padding: 11mm 14mm 9mm; background: #f7f9fc; border-bottom: 3pt solid var(--primary-color); }
-.photo { display: table-cell; width: 29mm; height: 29mm; margin-right: 8mm; border: 1.2pt solid #dfe5ef; border-radius: 50%; object-fit: cover; }
-.identity { display: table-cell; vertical-align: middle; }
-.header h1 { margin: 0; color: #172033; font-size: 28pt; line-height: 1.05; letter-spacing: -.7pt; text-transform: uppercase; }
-.role { margin: 3mm 0 0; color: var(--primary-color); font-size: 12pt; font-weight: 700; letter-spacing: .8pt; text-transform: uppercase; }
-.contact { padding: 4mm 14mm; background: var(--primary-color); color: #fff; font-size: 8.5pt; text-align: center; }
-.contact span { display: inline-block; margin: 0 3mm; }
-.contact a { color: #fff; text-decoration: none; }
-.layout { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.layout td { vertical-align: top; padding: 9mm 0 7mm; }
-.main-column { width: 67%; padding-left: 14mm !important; padding-right: 8mm !important; }
-.side-column { width: 33%; background: #f2f5f9; padding-left: 7mm !important; padding-right: 10mm !important; }
-.section { margin-bottom: 7mm; break-inside: avoid; }
-.section h2 { margin: 0 0 3.5mm; color: var(--primary-color); font-size: 10pt; letter-spacing: 1.5pt; text-transform: uppercase; border-bottom: .7pt solid #ccd5e2; padding-bottom: 2mm; }
-.summary { margin: 0; }
-.item { margin-bottom: 4mm; break-inside: avoid; }
-.item-head { position: relative; padding-right: 29mm; }
-.item h3 { margin: 0; font-size: 10.5pt; color: #1d2940; }
-.dates { position: absolute; right: 0; top: 0; color: #66758a; font-size: 8pt; }
-.org { margin: .8mm 0 1.2mm; color: #5d6b7d; font-size: 8.7pt; }
-.item ul { margin: 1.5mm 0 0; padding-left: 4mm; }
-.item li { margin-bottom: 1mm; }
-.side-section h2 { border-bottom-color: var(--primary-color); }
-.skill { margin-bottom: 4mm; }
-.skill strong, .language strong { display: block; font-size: 9pt; }
-.skill-list span { display: inline-block; margin: 1.5mm 1mm 0 0; padding: .8mm 2mm; border: .7pt solid #aeb8c7; border-radius: 10mm; font-size: 7.8pt; }
-.language { margin-bottom: 3mm; }
-.language span { color: #66758a; font-size: 8pt; }
-.bar { height: 1.2mm; margin-top: 1mm; background: #dce3ec; }
-.bar i { display: block; width: 68%; height: 100%; background: var(--primary-color); }
-.compact { margin: 0 0 2.5mm; font-size: 8.7pt; }
+@page { size: A4; margin: 13mm 15mm; }
+body { color: #111111; font-family: var(--font), "Times New Roman", Times, serif; font-size: var(--font-size); line-height: 1.3; }
+h1 { margin: 0; text-align: center; color: #111111; font-size: 26pt; text-transform: uppercase; }
+.role { margin: 1mm 0 3mm; text-align: center; color: #6b6b6b; font-size: 13pt; }
+.rule { height: 0.6mm; border-top: 2.4pt solid var(--primary-color); border-bottom: 0.8pt solid var(--primary-color); font-size: 1pt; line-height: 1pt; }
+.contact { margin: 2mm 0 2mm; text-align: center; font-size: 8.5pt; }
+.contact a { color: #111111; text-decoration: none; }
+h2 { -pdf-keep-with-next: true; margin: 3mm 0 1mm; color: #111111; font-size: 12pt; font-weight: bold; }
+.text { margin: 0; text-align: left; }
+.item { margin-bottom: 1.8mm; page-break-inside: avoid; }
+.line { margin: 0 0 0.6mm; }
+ul { margin: 0.5mm 0 0; padding-left: 5mm; }
+li { margin-bottom: 0.8mm; }
+.cols { width: 100%; }
+.cols td { width: 50%; padding: 0 2mm 0.6mm 4mm; vertical-align: top; }
+.cols td.lang { padding: 0 6mm 2mm 0; }
+.bar { width: 100%; margin: 1mm 0 1mm; }
+.bar td { height: 1.3mm; padding: 0; font-size: 1pt; line-height: 1pt; }
+.bar td.on { background-color: var(--primary-color); }
+.bar td.off { background-color: #d9d9d9; }
+.lv1 { width: 15%; } .lv2 { width: 30%; } .lv3 { width: 50%; } .lv4 { width: 80%; } .lv5 { width: 100%; }

@@ -1,18 +1,39 @@
-@page { size: A4; margin: 0; }
-body { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #2a3442; font-family: var(--font), "Helvetica Neue", Arial, sans-serif; font-size: var(--font-size); line-height: 1.45; }
-.header { position: relative; box-sizing: border-box; height: 67mm; padding: 14mm 16mm 12mm 66mm; background: var(--primary-color); color: #fff; }
-.photo { position: absolute; left: 15mm; top: 12mm; width: 43mm; height: 43mm; border: 2mm solid rgba(255,255,255,.9); border-radius: 50%; object-fit: cover; }
-.header h1 { margin: 0; font-size: 27pt; line-height: 1.05; text-transform: uppercase; letter-spacing: 1pt; }
-.role { margin: 4mm 0 0; font-size: 11pt; letter-spacing: 1pt; }
-.contact { margin-top: 5mm; font-size: 8.5pt; }
-.contact span { display: inline-block; margin-right: 4mm; }
-.body { padding: 10mm 16mm 8mm; }
-.summary { margin: 0 0 7mm; padding: 5mm 6mm; border-left: 2mm solid var(--primary-color); background: #f4f7f8; }
-.section { margin-bottom: 7mm; break-inside: avoid; }
-.section h2 { margin: 0 0 4mm; font-size: 10pt; color: var(--primary-color); letter-spacing: 1.8pt; text-transform: uppercase; }
-.item { margin: 0 0 4.5mm 5mm; padding-left: 5mm; border-left: .7pt solid #cad3dc; break-inside: avoid; }
-.item h3 { margin: 0; font-size: 10.5pt; }
-.meta { margin: 0 0 1mm; color: var(--primary-color); font-size: 8pt; font-weight: 700; text-transform: uppercase; }
-.org { margin: .5mm 0; color: #5e6b78; }
-.item ul { margin: 1.5mm 0 0; padding-left: 4mm; }
-.pills span { display: inline-block; margin: 0 1.5mm 1.5mm 0; padding: 1mm 3mm; border-radius: 20mm; background: var(--primary-color); color: #fff; font-size: 8.5pt; }
+@page { size: A4; margin: 12mm 13mm; }
+body { color: #222222; font-family: var(--font), "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: var(--font-size); line-height: 1.38; }
+.head { width: 100%; }
+.head td { vertical-align: top; padding: 0; }
+.head td.hr { width: 38mm; text-align: right; }
+.photo { width: 32mm; height: 27mm; }
+h1 { margin: 0; color: #111111; font-size: 25pt; }
+.role { margin: 1mm 0 2.5mm; color: #333333; font-size: 8.5pt; font-weight: bold; text-transform: uppercase; }
+.sum { margin: 0 0 3mm; font-size: 9pt; }
+.band { width: 100%; margin: 3mm 0 4mm; background-color: var(--primary-color); }
+.band td { padding: 1.2mm 0; color: #ffffff; font-size: 8.5pt; font-weight: bold; vertical-align: middle; }
+.band td.i { width: 14mm; padding-left: 5mm; }
+.ic { width: 3.4mm; height: 3.4mm; }
+.body { width: 100%; }
+.body td { vertical-align: top; padding: 0; }
+.body td.left { width: 58%; }
+.body td.gap { width: 4%; }
+.body td.right { width: 38%; }
+h2 { margin: 0 0 1.5mm; color: #111111; font-size: 11pt; font-weight: bold; text-transform: uppercase; }
+.left h2 { margin-top: 2mm; }
+.item { margin-bottom: 3mm; }
+.dt { margin: 0; font-size: 8.5pt; }
+.ln { margin: 0 0 0.3mm; }
+ul { margin: 0.8mm 0 0; padding-left: 4mm; }
+li { margin-bottom: 0.8mm; }
+.rail { width: 100%; }
+.rail td { padding: 0; vertical-align: top; }
+.rail td.m { width: 2.6mm; }
+.mk { width: 2.6mm; height: 6mm; }
+.rail td.h { padding-left: 3mm; }
+.rail td.h h2 { margin: 0.6mm 0 0; }
+.rail td.la { width: 1.3mm; border-right: 0.9pt solid #3d3d3d; font-size: 1pt; }
+.rail td.lb { width: 1.3mm; font-size: 1pt; }
+.rail td.rc { padding: 0 0 4mm 3mm; }
+.bar { width: 100%; margin: 0.8mm 0; }
+.bar td { height: 1.3mm; padding: 0; font-size: 1pt; line-height: 1pt; }
+.bar td.on { background-color: var(--primary-color); }
+.bar td.off { background-color: #d9d9d9; }
+.lv1 { width: 15%; } .lv2 { width: 30%; } .lv3 { width: 50%; } .lv4 { width: 80%; } .lv5 { width: 100%; }
