@@ -202,6 +202,69 @@ function setupLogin() {
   });
 }
 
+function setupPasswordReset() {
+  const requestForm = document.querySelector("#password-reset-request-form");
+  const confirmForm = document.querySelector("#password-reset-confirm-form");
+  const message = document.querySelector("#reset-message");
+  const title = document.querySelector("#reset-title");
+  const description = document.querySelector("#reset-description");
+  const params = new URLSearchParams(window.location.search);
+  const uid = params.get("reset_uid");
+  const token = params.get("reset_token");
+
+  if (uid && token) {
+    requestForm.hidden = true;
+    confirmForm.hidden = false;
+    title.textContent = "Créer un nouveau mot de passe";
+    description.textContent = "Choisissez un nouveau mot de passe sécurisé pour retrouver votre compte.";
+
+    confirmForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const password = document.querySelector("#new-password");
+      const confirmation = document.querySelector("#confirm-password");
+      if (password.value !== confirmation.value) {
+        showMessage(message, "Les deux mots de passe ne correspondent pas.", true);
+        confirmation.focus();
+        return;
+      }
+      const button = confirmForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      showMessage(message, "Réinitialisation en cours…");
+      try {
+        await postJson("/auth/password-reset/confirm/", {
+          uid,
+          token,
+          new_password: password.value,
+        });
+        showMessage(message, "Mot de passe réinitialisé. Redirection…", false);
+        window.setTimeout(() => window.location.assign("/connexion/"), 900);
+      } catch (error) {
+        showMessage(message, error.message, true);
+        button.disabled = false;
+      }
+    });
+    return;
+  }
+
+  requestForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const values = new FormData(requestForm);
+    const button = requestForm.querySelector("button[type=submit]");
+    button.disabled = true;
+    showMessage(message, "Envoi du lien en cours…");
+    try {
+      const data = await postJson("/auth/password-reset/request/", {
+        email: values.get("email"),
+      });
+      showMessage(message, data.detail);
+      requestForm.hidden = true;
+    } catch (error) {
+      showMessage(message, error.message, true);
+      button.disabled = false;
+    }
+  });
+}
+
 async function loadSavedCvs() {
   const tokens = getTokens();
   const list = document.querySelector("#saved-cv-list");
@@ -927,6 +990,7 @@ const page = document.body.dataset.page;
 if (page === "register") setupRegister();
 if (page === "verify") setupVerification();
 if (page === "login") setupLogin();
+if (page === "password-reset") setupPasswordReset();
 if (page === "home") setupHome();
 if (page === "templates") setupTemplates();
 if (page === "editor") setupEditor();

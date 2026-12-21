@@ -106,7 +106,7 @@ class PasswordResetRequestView(AuthThrottleMixin, APIView):
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             token = default_token_generator.make_token(user)
             reset_url = request.build_absolute_uri(
-                f"{reverse('login-page')}?reset_uid={uid}&reset_token={token}"
+                f"{reverse('password-reset-page')}?reset_uid={uid}&reset_token={token}"
             )
             try:
                 send_mail(
