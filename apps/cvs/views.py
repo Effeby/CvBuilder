@@ -124,7 +124,7 @@ class CVViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.Gener
     @action(detail=True, methods=["get"], throttle_classes=[PreviewRateThrottle])
     def preview(self, request, **kwargs):
         cv = self.get_object()
-        cache_key = f"cv-preview:{cv.pk}:{cv.content_hash}"
+        cache_key = f"cv-preview:{cv.pk}:{cv.template_version_id}:{cv.content_hash}"
         html = cache.get(cache_key)
         if html is None:
             try:

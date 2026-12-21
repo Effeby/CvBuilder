@@ -1,44 +1,136 @@
 {% set b = data.basics %}
-<table class="head"><tr>
-  <td class="hl">
-    <h1>{{ b.name }}</h1>
-    {% if b.title %}<p class="role">{{ b.title }}</p>{% endif %}
-    {% if "summary" in sections %}<p class="sum">{{ data.summary }}</p>{% endif %}
-  </td>
-  {% if b.photo_data_uri %}<td class="hr"><img class="photo" src="{{ b.photo_data_uri }}" alt="{{ b.name }}"></td>{% endif %}
-</tr></table>
-<table class="band">
-  {% if b.address or b.city %}<tr><td class="i"><img class="ic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAEEklEQVR42u2aT4gcVRDGv5reHQmaFQ2JRgRJkIAIQgwJLOrJrLl6CIgn8eApB28eAuLBqyfJKYcgHle8iruHJF5EwdWLsruHKAiKiv8WI2J2un8eUgUvTXdPz0zPn4APmtmZfl3zVdVX9apqVrrLl01LMHCHbDNj4RUAMpeJmeWlez1JPUlIKrpSyDoEfgco4ICke/w7CjPbG/bMzBUImgQIYFXSOUmrkp6QdJ9vzSV9I+krSdckbZjZv+EZMytmHjxOifj7ZeBT2q9t4E2gn3hjpuAzf30E+CgBVgD7wADI/X1cg+RerK+BZ1zW0qzBnwZ+dCCDErBhK3dl8NfXZuKJoA1wBvg9ATDuGrh3mLoSQM+vh4GfEwBNq0gANu0JOWtTUyKx/kYLy0cMlGOjaKBUAfwEPABY+SDsivcvDQFftvifwB8VYOuUBrjUuRecOgZsNVAnBX4FeB44DDzoMfOWK1SnRCj/D3C0qhyZ1PqrFdQof/mvwLkGWSeAzxuUCM++0VlqDSHA2w30yf0663uXgSy47B5c9ntHnOtFhRLh2euRNLoM3o9r6BPvr/i+foOsUOKVGllBw1+AlYlpFA8DB4HvK7ieZpDn3NpZkzy/VpxuVfIiY51uE8xtXbQsaaUKk8vYk7TjRV1tYeb3TdJNL+5UsR9JSzXfN7YCjcD83n7rEvh29XlryLaiawUGNeU4bq3HnHK9IZTEe4UTDSV94SX4ZAqYGR7Ee5J2ayyTu8tfdIo0ycx8zxlJj7qsXgUl/5K0PYon2qTRd5MAKwdd7ofUsSSNWil4l5Ig3qo5C+L9VuzvgkLR8m26u62mq7tf0jpw1Mz2w3vecWFmA0mZpMuSnq6wfmrt68n+yacLfh0Avq05gFLr/QC8ChxKZNwLrAGfDalic7/3ZLnr66qcuNgCQKzfgE+Aq8kZ0vRsfL4xCngb5UDz82Bb0rEk4OpSblbx+bBncklPmdlu22a/1zJv4xnklqT3Y1TSYJTMQeV+Ff55ryHnZ5LecfBZ20mFjRILvn9F0heSjjdYdJQVyn0n6aSf0kxlkpfEwlrLlrLNirR8flaNfSix3oES8ezmuOBtDAVivnlY0o7nfxtDVgT1TUmnJN24HW4zmNIlXrgwgRfimYszn85F3e/H/ZdDmvWmKcQO0I/ubS6zUeBkMjIsRrT+C3OZjVZQ6dIIVIo9H8wVfIlKB4EbDXVSuXLdA45Hwz/X36gSL5xvObGbT+C2VGKzgUrzD9wWk7vHnR55RUAvRuCOUHLvV4BfX0jwpYDuA7sl2uT+e8KRhQjcFl44m3RX4YkLC2v9GiXeS1JnNOmLE7gtfsl5yIe4AM/eFdav8MLrwIfTBD/t/5VYltSX9HfSmv6/Zp1apxq0/wGAyp/i67SAoQAAAABJRU5ErkJggg==" alt=""></td><td>{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}</td></tr>{% endif %}
-  {% if b.phone %}<tr><td class="i"><img class="ic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACcUlEQVR42u2av27UQBDGf2ObCAoiIQr+VBSAlAZBQRBFCl6Dhp4HoKDhFXiAvAQNRURDSUGDAIkHACGhoISLouR89kdxY8my7nLnteO7SDvSyt7bndn9Zmd2b2cMF5ysDyGSguSYmVaKXpJJSjvwp6HgO6+AJKs06CA2AS0hs9L62MyOm7IGAVANKGkDeAU8B260kCfgCNgD3pjZry4gQswmkbQh6aO6009Jdyu5QwBI/fnaJ3AqqZBUBpRTl7EXCsACd5vLwFfgjteTmm23Hbt03gdm9l1SYmblskKSwK3vCnDd+a02oTalTilwO0SpWaglAUWj/s+1aQtWo2q/2hh/EjKRrIct2IAD4BFwuCSfgHfAjisiCd0Rs758G9g3s1ELf8r7GDjrcYO65E6+yISSmqmtFQD54XbmfxxNTyxJ/ZxZ539wnDNFABFABBABRAARQAQQAUQAEUAEEAFcWOrzSpl4ZG3RfTHx5rW6EwsYLRlRK/1uPFkXAGIaWv/QmFTJNOKWAGN/r9PDPsw469EUdwJ5bV2cuPCSu/Y/AVtM8wa73iev9Rs+vVRFpyVdk/TXQ+NlLdZfhc2PJd2r8SWSvnmfopEfqOrPvG861AroDJPIgT8e899w5z5cwKchTcjm8JqbxybwFsjMbCzpJfCk5tizKB3SiXPgZI7WUv/9BbAt6QB4umAlBYyG8oMqxbRbSzHNoqLhG7No7M8fnnOzQRzZyy1Jv2sTLGaUsZfJnHZJ2pf0uHL2oXej+5LeS8oDM5RfJG13mXxfie4t4GZLEUfAZzMr2yb2+lyJpKvddjWbvj72CM1xlSv/4GPV9B8P6MB7IAaKQwAAAABJRU5ErkJggg==" alt=""></td><td>{{ b.phone }}</td></tr>{% endif %}
-  {% if b.email %}<tr><td class="i"><img class="ic" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAADT0lEQVR42u2ZO4sUWRTH/6e7bcX3I1EDg4UVxMgHBk6wLAs+MqMxlwEjQT+BLgsmggYqCIMfYPALCLrBLrI4LCiaaSaKJirMmOhMVf0MPAWHa3VPj12tBdaBoqr7nnvP+Z/XrXtKaqmlllpqaQyyYYOANUJJM1Y1ATCg2xQrAx2gM5IHACsRA+sl9Ufx1iT0Lu9mtpDqVgmgZAB2S/pT0jFJGyR1fpTxJWWSHkq6bGbzQMfMiq8AhHjf6RP2NCxfM0knzew+0DWzXIllO+6ev1z5j5KWJS2GBfhOV+Yyc0kfJC1J6km6DvQlFZXVBtgEvAEKvtAV4BfgP/+dhbFJ0bLf3wBHgVOJ7COua7cKwHbgnU/4F1jn/68BbgUh2QQUL8K6DzwPS/2uBsP9MQzAVgeQBaTrwvgMsJhYqg6KBrkGrCll+30t8NLHfxsGYFvwwAvgRMkM9Pz5IPAogChqCpm3wHTYh/r+vNc9suR8v68E4H0i4HzgWxty5XZwfT5myMwDv4Zw7fjzcQcWvTQygCwoNgfscJ5+mHc+WHD5G0NmFtgcDeTPFxP+fLUAikSx58CU8/VCSE352KggSp5FYCboUIbMLuCu8+RBj28GQGLlsxVCd7iXSkH5gJAp13kEHBxgjNcDjDEWgNQas8CmCrdfGhAmEdAcsK1ibgzHqjI9NoA08aIV++WCnnivgyLRe1UFIXqPIQWhFgBVcXymovTFOAZ4luRPWeePJPkzTGatAKo2n15FWNwE7oWQiRVsBlhYRfLXDiDdAx6EWt5PT3PJHjI7QsiMBGDc93zzNTJJU5IeAtNmtiSpG6uVmX0CDkj6R9KMv2kyrg51HVR6rtB2SXPAJTPLgJ3AITNbAk5L+lvSAQfcreOU16vxwNEN7/MXgX2StkjaD9yRdCG849cmt1fzqcn8yiVNh/8vhDNurc2CugFEb+QBUFG34pMGkFp6Yi2aH9Vt+KkB2DAAsTPQVMq/AuDNrK6kBUn/O8rlhimNpLeSnvguX6SNrY6ZFcBhSfMOrmhYqJ8zsxuxsTWoP3QceEpz6BVwrjT0Ss3d0hMdSYckbWxA+Dw2sw9Vzd1B7exu0zJ3kE62wseNppTZYtUfOVpqqaWWWhqFPgNl2+nmg1RaFgAAAABJRU5ErkJggg==" alt=""></td><td>{{ b.email }}</td></tr>{% endif %}
+<table class="header">
+  <tr>
+    <td class="identity">
+      <h1>{{ b.name }}</h1>
+      {% if b.title %}<p class="role">{{ b.title }}</p>{% endif %}
+    </td>
+    {% if b.photo_data_uri %}
+    <td class="photo-cell"><img class="photo" src="{{ b.photo_data_uri }}" alt="{{ b.name }}"></td>
+    {% endif %}
+  </tr>
 </table>
-<table class="body"><tr>
-  <td class="left">
-    {% for name in sections if name in ["experiences","projects","interests"] %}
-    <h2>{{ labels[name] }}</h2>
-    {% if name == "experiences" %}{% for e in data.experiences %}<div class="item">
-      <p class="dt">{{ e.start|date_label }}{% if e.start %} - {% endif %}{% if e.current %}{{ labels.present }}{% else %}{{ e.end|date_label }}{% endif %}</p>
-      <p class="ln"><strong>{{ e.role }}</strong></p>
-      {% if e.company %}<p class="ln"><strong>{{ e.company }}</strong>{% if e.location %}, {{ e.location }}{% endif %}</p>{% endif %}
-      {% if e.bullets %}<ul>{% for x in e.bullets %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
-    </div>{% endfor %}
-    {% elif name == "projects" %}{% for p in data.projects %}<div class="item"><p class="ln"><strong>{{ p.name }}</strong></p>{% if p.description %}<p class="ln">{{ p.description }}</p>{% endif %}</div>{% endfor %}
-    {% elif name == "interests" %}<p class="ln">{{ data.interests|join(" • ") }}</p>{% endif %}
-    {% endfor %}
-  </td>
-  <td class="gap">&nbsp;</td>
-  <td class="right">
-    <table class="rail">
-    {% for name in sections if name in ["skills","education","languages","certifications","courses"] %}
-      <tr><td class="m" colspan="2"><img class="mk" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAA8CAYAAAB4v6rlAAAARUlEQVR42u3WIQ4AIAwDQMa/9vo9DCwWsxBy9c2JmkZmrtGQOZoCAoFAIBAIBPoDitvC+WyrKmwEAoFAIBAIBAKBQI9CG806Bi0tJidzAAAAAElFTkSuQmCC" alt=""></td><td class="h"><h2>{{ labels[name] }}</h2></td></tr>
-      <tr><td class="la">&nbsp;</td><td class="lb">&nbsp;</td><td class="rc">
-      {% if name == "skills" %}{% for g in data.skills %}{% if g.group %}<p class="ln"><strong>{{ g.group }}</strong></p>{% endif %}{% if g["items"] %}<ul>{% for s in g["items"] %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}{% endfor %}
-      {% elif name == "education" %}{% for e in data.education %}<div class="item"><p class="dt">{{ e.start|date_label }}{% if e.start and e.end %} - {% endif %}{{ e.end|date_label }}</p><p class="ln"><strong>{{ e.degree }}{% if e.field %} {{ e.field }}{% endif %}</strong></p><p class="ln"><strong>{{ e.school }}</strong></p>{% if e.description %}<p class="ln">{{ e.description }}</p>{% endif %}</div>{% endfor %}
-      {% elif name == "languages" %}{% for l in data.languages %}<p class="ln"><strong>{{ l.name }}</strong> :</p><table class="bar"><tr><td class="on {{ l.level|level_class }}">&nbsp;</td><td class="off">&nbsp;</td></tr></table>{% if l.level %}<p class="ln">{{ l.level }}</p>{% endif %}{% endfor %}
-      {% elif name == "certifications" %}{% for c in data.certifications %}<p class="ln"><strong>{{ c.name }}</strong>{% if c.issuer %}<br>{{ c.issuer }}{% endif %}</p>{% endfor %}
-      {% elif name == "courses" %}{% for c in data.courses %}<p class="ln"><strong>{{ c.name }}</strong>{% if c.provider %}<br>{{ c.provider }}{% endif %}</p>{% endfor %}{% endif %}
-      </td></tr>
-    {% endfor %}
-    </table>
-  </td>
-</tr></table>
+
+<table class="contact">
+  <tr>
+    {% if b.address or b.city %}<td>{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}</td>{% endif %}
+    {% if b.phone %}<td>{{ b.phone }}</td>{% endif %}
+    {% if b.email %}<td>{{ b.email }}</td>{% endif %}
+  </tr>
+</table>
+
+<table class="columns">
+  <tr>
+    <td class="main">
+      {% if "summary" in sections %}
+      <section class="section">
+        <h2>Profil</h2>
+        <p class="summary">{{ data.summary }}</p>
+      </section>
+      {% endif %}
+
+      {% if "experiences" in sections %}
+      <section class="section">
+        <h2>Expériences professionnelles</h2>
+        {% for e in data.experiences %}
+        <article class="experience">
+          <table class="item-head">
+            <tr>
+              <td class="item-title">
+                <strong>{{ e.role }}</strong>
+                {% if e.company %}<span class="company"> · {{ e.company }}</span>{% endif %}
+              </td>
+              <td class="dates">
+                {{ e.start|date_numeric }}
+                {% if e.start or e.end %} – {% endif %}
+                {% if e.current %}Actuel{% else %}{{ e.end|date_numeric }}{% endif %}
+              </td>
+            </tr>
+          </table>
+          {% if e.location %}<p class="location">{{ e.location }}</p>{% endif %}
+          {% if e.bullets %}
+          <ul>{% for x in e.bullets %}<li>{{ x }}</li>{% endfor %}</ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if "education" in sections %}
+      <section class="section">
+        <h2>Formation</h2>
+        {% for e in data.education %}
+        <article class="education">
+          <table class="item-head">
+            <tr>
+              <td class="item-title"><strong>{{ e.degree }}{% if e.field %} · {{ e.field }}{% endif %}</strong></td>
+              <td class="dates">{{ e.start|date_numeric }}{% if e.start and e.end %} – {% endif %}{{ e.end|date_numeric }}</td>
+            </tr>
+          </table>
+          {% if e.school %}<p class="location">{{ e.school }}</p>{% endif %}
+          {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if "projects" in sections %}
+      <section class="section">
+        <h2>Projets</h2>
+        {% for p in data.projects %}
+        <article class="simple-item">
+          <strong>{{ p.name }}</strong>
+          {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if "courses" in sections %}
+      <section class="section">
+        <h2>Cours</h2>
+        {% for c in data.courses %}
+        <p class="simple-item"><strong>{{ c.name }}</strong>{% if c.provider %} · {{ c.provider }}{% endif %}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+    </td>
+
+    <td class="sidebar">
+      {% if "skills" in sections %}
+      <section class="side-section">
+        <h2>Compétences</h2>
+        {% for g in data.skills %}
+        {% if g.group %}<p class="skill-group">{{ g.group }}</p>{% endif %}
+        {% for s in g["items"] %}<p class="pill">{{ s }}</p>{% endfor %}
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if "languages" in sections %}
+      <section class="side-section">
+        <h2>Langues</h2>
+        {% for l in data.languages %}
+        <p class="language"><strong>{{ l.name }}</strong>{% if l.level %}<span>{{ l.level }}</span>{% endif %}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if "certifications" in sections %}
+      <section class="side-section">
+        <h2>Certifications</h2>
+        {% for c in data.certifications %}
+        <p class="side-item"><strong>{{ c.name }}</strong>{% if c.issuer %}<br>{{ c.issuer }}{% endif %}</p>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      {% if "interests" in sections %}
+      <section class="side-section">
+        <h2>Centres d’intérêt</h2>
+        <p>{{ data.interests|join(" · ") }}</p>
+      </section>
+      {% endif %}
+    </td>
+  </tr>
+</table>

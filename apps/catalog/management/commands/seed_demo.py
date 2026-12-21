@@ -9,6 +9,8 @@ from django.core.files.base import ContentFile
 from PIL import Image, ImageDraw, ImageFont
 
 from apps.catalog.models import Category, Template, TemplateVersion
+from apps.cvs.models import CV
+from apps.cvs.services import compute_hash
 
 SEED_DIR = Path(__file__).resolve().parent.parent.parent / "seed_templates"
 SECTIONS = ["summary", "experiences", "education", "skills", "languages", "certifications", "projects"]
@@ -126,6 +128,19 @@ class Command(BaseCommand):
                 version.full_clean()
                 version.save()
                 self.stdout.write(self.style.SUCCESS(f"{spec['name']} : version {number} publiée."))
+
+            cvs_to_migrate = CV.objects.filter(template_version__template=template).exclude(template_version=version)
+            for cv in cvs_to_migrate:
+                cv.template_version = version
+                cv.content_hash = compute_hash(
+                    cv.data,
+                    cv.settings,
+                    version.pk,
+                    cv.language,
+                    cv.title,
+                )
+            if cvs_to_migrate:
+                CV.objects.bulk_update(cvs_to_migrate, ["template_version", "content_hash"])
 
             png_bytes = self._thumbnail(spec)
             template.thumbnail.save(
