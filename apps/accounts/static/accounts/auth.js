@@ -225,8 +225,11 @@ async function loadSavedCvs() {
     frame.sandbox = "";
     frame.onload = () => {
       const availableWidth = preview.clientWidth - 24;
-      const scale = Math.min(availableWidth / 794, 360 / 1123);
-      frame.style.transform = `translateX(-${397 * scale}px) scale(${scale})`;
+      const scale = Math.min(availableWidth / 794, (preview.clientHeight - 12) / 1123);
+      const left = (preview.clientWidth - 794 * scale) / 2;
+      frame.style.left = `${left}px`;
+      frame.style.top = "6px";
+      frame.style.transform = `scale(${scale})`;
     };
     preview.append(frame);
 
