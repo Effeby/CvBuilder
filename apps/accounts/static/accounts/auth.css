@@ -238,7 +238,18 @@ button, input { font: inherit; }
 .editor-preview { min-width: 0; overflow: auto; padding: 18px; background: #edf1f7; }
 .preview-toolbar { height: 44px; display: flex; align-items: center; justify-content: space-between; max-width: 900px; margin: 0 auto 10px; color: #657188; font-size: 12px; font-weight: 700; }
 .preview-toolbar .button { width: auto; min-height: 34px; margin: 0; }
-#editor-preview-frame { display: block; width: min(100%, 900px); height: calc(100vh - 142px); margin: 0 auto; border: 1px solid #dde3ec; border-radius: 8px; background: #fff; box-shadow: 0 12px 35px rgba(31,50,87,.08); }
+#editor-preview-frame {
+  display: block;
+  width: 100%;
+  max-width: 794px;
+  height: calc(100vh - 142px);
+  margin: 0 auto;
+  border: 1px solid #dde3ec;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(31,50,87,.08);
+  overflow: hidden;
+}
 
 @media (max-width: 800px) {
   .auth-layout { grid-template-columns: 1fr; }

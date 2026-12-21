@@ -1,6 +1,8 @@
 @page { size: A4; margin: 0; }
 body {
-  width: 210mm;
+  width: 100%;
+  max-width: 210mm;
+  box-sizing: border-box;
   min-height: 297mm;
   margin: 0 auto;
   background: #ffffff;
@@ -11,23 +13,24 @@ body {
 }
 .page-background {
   position: fixed;
-  left: 139mm;
+  left: 66.19%;
   top: 0;
-  width: 71mm;
+  width: 33.81%;
   height: 297mm;
   background: #f2f5f8;
   z-index: -1;
 }
 
 .header {
-  width: 210mm;
+  width: 100%;
+  box-sizing: border-box;
   border-collapse: collapse;
   padding: 11mm 14mm;
   background: #ffffff;
   border-bottom: 3mm solid var(--primary-color);
 }
 .header td { vertical-align: middle; }
-.header .identity { width: 145mm; }
+.header .identity { width: 78%; }
 .header h1 {
   margin: 0;
   color: #172033;
@@ -44,7 +47,7 @@ body {
   letter-spacing: 0.8pt;
   text-transform: uppercase;
 }
-.photo-cell { width: 37mm; text-align: right; }
+.photo-cell { width: 22%; text-align: right; }
 .photo {
   width: 32mm;
   height: 32mm;
@@ -54,7 +57,8 @@ body {
 }
 
 .contact {
-  width: 210mm;
+  width: 100%;
+  box-sizing: border-box;
   border-collapse: collapse;
   background: var(--primary-color);
   color: #ffffff;
@@ -64,19 +68,23 @@ body {
 .contact td { width: 33.33%; padding: 3mm 3mm; vertical-align: middle; }
 
 .columns {
-  width: 210mm;
+  width: 100%;
+  max-width: 210mm;
+  box-sizing: border-box;
   min-height: 237mm;
   border-collapse: collapse;
   table-layout: fixed;
 }
 .columns td { vertical-align: top; }
 .main {
-  width: 139mm;
+  width: 66.19%;
+  box-sizing: border-box;
   padding: 8mm 9mm 8mm 14mm;
   background: #ffffff;
 }
 .sidebar {
-  width: 71mm;
+  width: 33.81%;
+  box-sizing: border-box;
   padding: 8mm 10mm;
   background: #f2f5f8;
   border-left: 0.6mm solid #e2e7ed;
