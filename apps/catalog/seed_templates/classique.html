@@ -4,9 +4,6 @@
 {% if b.title %}<p class="role">{{ b.title }}</p>{% endif %}
 <div class="rule">&nbsp;</div>
 <p class="contact">{% if has_addr %}{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}{% endif %}{% if b.phone %}{% if has_addr %} • {% endif %}{{ b.phone }}{% endif %}{% if b.email %}{% if has_addr or b.phone %} • {% endif %}{{ b.email }}{% endif %}{% if b.website|safe_url %}{% if has_addr or b.phone or b.email %} • {% endif %}<a href="{{ b.website|safe_url }}">{{ b.website|safe_url }}</a>{% endif %}</p>
-{% if b.birth_date or b.nationality or b.civil_status or b.driving_license or b.linkedin|safe_url %}
-<p class="text personal-line">{% if b.birth_date %}Né(e) le {{ b.birth_date }}{% endif %}{% if b.nationality %}{% if b.birth_date %} • {% endif %}{{ b.nationality }}{% endif %}{% if b.civil_status %}{% if b.birth_date or b.nationality %} • {% endif %}{{ b.civil_status }}{% endif %}{% if b.driving_license %}{% if b.birth_date or b.nationality or b.civil_status %} • {% endif %}Permis {{ b.driving_license }}{% endif %}{% if b.linkedin|safe_url %}{% if b.birth_date or b.nationality or b.civil_status or b.driving_license %} • {% endif %}<a href="{{ b.linkedin|safe_url }}">LinkedIn</a>{% endif %}</p>
-{% endif %}
 {% for name in sections %}
 <h2>{{ labels[name] }}</h2>
 {% if name == "summary" %}<p class="text">{{ data.summary }}</p>

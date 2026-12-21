@@ -7,9 +7,6 @@
   {% if b.photo_data_uri %}<td class="hr"><img class="photo" src="{{ b.photo_data_uri }}" alt="{{ b.name }}"></td>{% endif %}
 </tr></table>
 <table class="band"><tr><td>{% if b.address or b.city %}{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}{% endif %}{% if b.phone %}{% if b.address or b.city %} &nbsp;•&nbsp; {% endif %}{{ b.phone }}{% endif %}{% if b.email %}{% if b.address or b.city or b.phone %} &nbsp;•&nbsp; {% endif %}{{ b.email }}{% endif %}</td></tr></table>
-{% if b.birth_date or b.nationality or b.civil_status or b.driving_license or b.website|safe_url or b.linkedin|safe_url %}
-<p class="txt personal-line">{% if b.birth_date %}Né(e) le {{ b.birth_date }}{% endif %}{% if b.nationality %}{% if b.birth_date %} • {% endif %}{{ b.nationality }}{% endif %}{% if b.civil_status %}{% if b.birth_date or b.nationality %} • {% endif %}{{ b.civil_status }}{% endif %}{% if b.driving_license %}{% if b.birth_date or b.nationality or b.civil_status %} • {% endif %}Permis {{ b.driving_license }}{% endif %}</p>
-{% endif %}
 {% for name in sections %}
 <h2>{{ labels[name] }}</h2>
 {% if name == "summary" %}<p class="txt">{{ data.summary }}</p>

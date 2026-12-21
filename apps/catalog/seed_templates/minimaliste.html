@@ -4,9 +4,6 @@
 {% if b.title %}<p class="role">{{ b.title }}</p>{% endif %}
 {% if has_addr %}<p class="contact">{{ b.address }}{% if b.postal_code %} {{ b.postal_code }}{% endif %}{% if b.city %}{% if b.address %}, {% endif %}{{ b.city }}{% endif %}</p>{% endif %}
 <p class="contact">{% if b.phone %}{{ b.phone }}{% endif %}{% if b.email %}{% if b.phone %} | {% endif %}{{ b.email }}{% endif %}{% if b.website|safe_url %}{% if b.phone or b.email %} | {% endif %}<a href="{{ b.website|safe_url }}">{{ b.website|safe_url }}</a>{% endif %}</p>
-{% if b.birth_date or b.nationality or b.civil_status or b.driving_license or b.linkedin|safe_url %}
-<p class="contact personal-line">{% if b.birth_date %}{{ b.birth_date }}{% endif %}{% if b.nationality %}{% if b.birth_date %} · {% endif %}{{ b.nationality }}{% endif %}{% if b.civil_status %}{% if b.birth_date or b.nationality %} · {% endif %}{{ b.civil_status }}{% endif %}{% if b.driving_license %}{% if b.birth_date or b.nationality or b.civil_status %} · {% endif %}Permis {{ b.driving_license }}{% endif %}</p>
-{% endif %}
 {% for name in sections %}
 <table class="title"><tr><td class="t">{{ labels[name] }}&nbsp;&nbsp;</td><td class="l">&nbsp;</td></tr></table>
 {% if name == "summary" %}<table class="row"><tr><td class="d">&nbsp;</td><td class="c">{{ data.summary }}</td></tr></table>

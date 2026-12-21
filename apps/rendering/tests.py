@@ -274,29 +274,25 @@ class SeedTemplatesTests(TestCase):
                 self.assertIn("Prénom", rendered)
                 self.assertIn("Nom", rendered)
                 self.assertIn("2022", rendered)
-                self.assertIn("cv-page-frame", rendered)
                 if version.template.slug == "moderne":
-                    self.assertIn("page-background", rendered)
+                    self.assertIn("repeat-rule", rendered)
                     self.assertIn("position: fixed", version.css_source)
                 self.assertTrue(render_cv_pdf(cv).startswith(b"%PDF"))
 
-    def test_modern_template_renders_all_personal_fields(self):
+    def test_modern_template_renders_reference_contact_fields(self):
         call_command("seed_demo", verbosity=0)
         version = Template.objects.get(slug="moderne").latest_version()
         data = validate_data({
             **SAMPLE_DATA,
             "basics": {
                 **SAMPLE_DATA["basics"],
-                "birth_date": "1998-05",
-                "nationality": "Ivoirienne",
-                "civil_status": "Célibataire",
-                "driving_license": "B",
-                "website": "https://example.com",
-                "linkedin": "https://linkedin.com/in/example",
+                "address": "Abidjan, Cocody",
+                "phone": "07 12 34 56 78",
+                "email": "a@example.com",
             },
         })
         rendered = render_cv_html(make_cv(version, data=data))
-        for value in ("1998-05", "Ivoirienne", "Célibataire", "Permis", "B", "example.com", "linkedin.com"):
+        for value in ("Abidjan", "07 12 34 56 78", "a@example.com"):
             self.assertIn(value, rendered)
 
     def test_moderne_multi_page_pdf_and_fixed_background(self):

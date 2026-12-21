@@ -120,15 +120,6 @@ def _css_for_render(version, values, css_source=None):
     return (
         f':root{{--primary-color:{color};--font:"{font}";--font-size:{font_size}pt;}}\n'
         f"{BASE_CSS}\n{css}"
-        "\n.cv-page-frame {"
-        "position: fixed;"
-        "left: 5mm;"
-        "right: 5mm;"
-        "top: 5mm;"
-        "bottom: 5mm;"
-        "border: 0.6pt solid #e8ecf2;"
-        "z-index: -1;"
-        "}"
     )
 
 
@@ -177,8 +168,7 @@ def render_cv_html(cv, *, allow_external_resources=False):
             '<meta http-equiv="Content-Security-Policy" '
             'content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\';">'
             f"<title>{escape(cv.title)}</title><style>{css}</style></head>"
-            f"<body><div class=\"cv-page-frame\">&nbsp;</div>"
-            f"<main class=\"cv-document\">{rendered}</main></body></html>"
+            f"<body><main class=\"cv-document\">{rendered}</main></body></html>"
         )
     except (TemplateError, ValidationError, TypeError, ValueError, UnicodeError) as exc:
         raise RenderError("Le modèle de CV ne peut pas être rendu.") from exc
