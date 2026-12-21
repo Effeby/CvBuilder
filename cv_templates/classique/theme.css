@@ -1,0 +1,44 @@
+body { font-family: var(--font), "Helvetica Neue", Arial, sans-serif; font-size: var(--font-size); line-height: 1.45; color: #1f2933; background: #fff; }
+a { color: var(--primary-color); }
+.head { background-color: var(--primary-color); color: #fff; padding: 9mm 0 7mm; }
+.head h1 { margin: 0; color: #fff; font-size: 2.1em; line-height: 1.15; font-weight: 700; letter-spacing: .01em; }
+.head .role { margin: 1.5mm 0 0; font-size: 1.15em; color: #dbe5f1; }
+.contact { list-style: none; margin: 5mm 0 0; padding: 0; display: flex; flex-wrap: wrap; font-size: .92em; }
+.contact li { margin: 0 6mm 1mm 0; }
+.head a { color: #fff; text-decoration: none; border-bottom: .5pt solid #dbe5f1; }
+.sec { padding: 0; }
+.sec h2 { margin: 0 0 3mm; padding-bottom: 1.5mm; font-size: .92em; text-transform: uppercase; letter-spacing: .14em; color: var(--primary-color); border-bottom: 1.2pt solid var(--primary-color); }
+.summary { margin: 0; }
+.item { break-inside: avoid; }
+.row { display: flex; justify-content: space-between; align-items: baseline; }
+.item h3, .row h3 { margin: 0; font-size: 1.05em; }
+.at { font-weight: 400; color: #52606d; }
+.meta { margin: 0 0 0 6mm; white-space: nowrap; color: #52606d; font-size: .92em; }
+.place { margin: 0; color: #52606d; font-size: .92em; }
+.bullets { margin: 1.5mm 0 0; padding-left: 4.5mm; }
+.bullets li { margin-bottom: .8mm; }
+.skill-line { margin: 0 0 1.6mm; }
+.skill-line strong { color: var(--primary-color); }
+@media screen and (max-width: 600px) {
+  .head { padding: 8% 0 6%; }
+  .sec { padding: 0; }
+  .row { display: block; }
+  .meta { margin-left: 0; white-space: normal; }
+}
+
+/* Keep contact details intact and separate wrap points between entries. */
+.contact li { margin: 0 0 1mm; white-space: nowrap; }
+.contact li + li { margin-left: 3mm; padding-left: 3mm; border-left: .5pt solid #dbe5f1; }
+.sec { margin-top: 8mm; }
+.sec h2 { -pdf-keep-with-next: true; break-after: avoid; }
+
+
+.head { background-color: var(--primary-color); color: #fff; padding: 9mm 6mm 7mm; }
+
+.contact { list-style: none; margin: 5mm 0 0; padding: 0; font-size: .92em; }
+.contact li { margin: 0 0 1mm; padding: 0; white-space: nowrap; }
+.contact li + li { margin-left: 3mm; padding-left: 3mm; border-left: .5pt solid #dbe5f1; }
+
+/* Ne plus toucher à margin-top ici : seulement margin-bottom. */
+.sec h2 { margin-bottom: 3mm; padding-bottom: 1.5mm; font-size: .92em; text-transform: uppercase; letter-spacing: .14em; color: var(--primary-color); border-bottom: 1.2pt solid var(--primary-color); }
+.item { page-break-inside: avoid; }

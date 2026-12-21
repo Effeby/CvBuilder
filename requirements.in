@@ -1,0 +1,14 @@
+# Source pins for pip-tools. Install from the hash-locked requirements.txt.
+# Regenerate with: python -m piptools compile --generate-hashes -o requirements.txt requirements.in
+Django==5.2.20
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+drf-spectacular==0.30.0
+django-environ==0.14.0
+django-cors-headers==4.9.0
+psycopg[binary]==3.3.10
+Pillow==13.0.0
+Jinja2==3.1.6
+tinycss2==1.5.1
+xhtml2pdf==0.2.29
+pypdf==7.3.1

@@ -1,0 +1,15 @@
+{
+  "primary_color": "#0F766E",
+  "font": "Lato",
+  "font_size": 10.5,
+  "section_order": [
+    "summary",
+    "experiences",
+    "education",
+    "skills",
+    "languages",
+    "certifications",
+    "projects"
+  ],
+  "hidden_sections": []
+}

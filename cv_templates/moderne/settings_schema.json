@@ -1,0 +1,52 @@
+{
+  "primary_color": {
+    "type": "color",
+    "label": "Couleur principale",
+    "palette": ["#0F766E", "#155E75", "#2563EB", "#7C3AED", "#C2410C"]
+  },
+  "font": {
+    "type": "choice",
+    "choices": [
+      "Inter",
+      "Lato",
+      "Merriweather"
+    ],
+    "label": "Police"
+  },
+  "font_size": {
+    "type": "number",
+    "min": 9,
+    "max": 13,
+    "label": "Taille du texte"
+  },
+  "section_order": {
+    "type": "sections",
+    "choices": [
+      "summary",
+      "experiences",
+      "education",
+      "skills",
+      "languages",
+      "certifications",
+      "projects",
+      "courses",
+      "interests"
+    ],
+    "label": "Ordre des sections"
+  },
+  "hidden_sections": {
+    "type": "sections",
+    "choices": [
+      "summary",
+      "experiences",
+      "education",
+      "skills",
+      "languages",
+      "certifications",
+      "projects",
+      "courses",
+      "interests"
+    ],
+    "label": "Sections masquées"
+  }
+}

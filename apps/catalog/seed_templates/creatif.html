@@ -1,0 +1,23 @@
+{% set b = data.basics %}
+<table class="page"><tr>
+  <td class="sidebar">
+    {% if b.photo_data_uri %}<img class="photo" src="{{ b.photo_data_uri }}" alt="{{ b.name }}">{% endif %}
+    <h1>{{ b.name }}</h1>
+    {% if b.title %}<p class="role">{{ b.title }}</p>{% endif %}
+    <div class="contact">{% if b.email %}<p>{{ b.email }}</p>{% endif %}{% if b.phone %}<p>{{ b.phone }}</p>{% endif %}{% if b.location %}<p>{{ b.location }}</p>{% endif %}</div>
+  </td>
+  <td class="content">
+    {% for name in sections %}
+    <section class="section"><h2>{{ labels[name] }}</h2>
+      {% if name == "summary" %}<p>{{ data.summary }}</p>
+      {% elif name == "experiences" %}{% for e in data.experiences %}<article class="item"><p class="meta">{{ e.start|date_label }} — {% if e.current %}{{ labels.present }}{% else %}{{ e.end|date_label }}{% endif %}</p><h3>{{ e.role }}</h3>{% if e.company %}<p class="org">{{ e.company }}</p>{% endif %}{% if e.bullets %}<ul>{% for x in e.bullets %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}</article>{% endfor %}
+      {% elif name == "education" %}{% for e in data.education %}<article class="item"><h3>{{ e.degree }}{% if e.field %}, {{ e.field }}{% endif %}</h3><p class="org">{{ e.school }} · {{ e.start|date_label }}{% if e.end %} — {{ e.end|date_label }}{% endif %}</p></article>{% endfor %}
+      {% elif name == "skills" %}<p class="pills">{% for g in data.skills %}{% for s in g["items"] %}<span>{{ s }}</span>{% endfor %}{% endfor %}</p>
+      {% elif name == "languages" %}<p>{% for l in data.languages %}<strong>{{ l.name }}</strong>{% if l.level %} · {{ l.level }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      {% elif name == "projects" %}{% for p in data.projects %}<article class="item"><h3>{{ p.name }}</h3>{% if p.description %}<p>{{ p.description }}</p>{% endif %}</article>{% endfor %}
+      {% elif name == "certifications" %}{% for c in data.certifications %}<p><strong>{{ c.name }}</strong>{% if c.issuer %} · {{ c.issuer }}{% endif %}</p>{% endfor %}
+      {% elif name == "courses" %}{% for c in data.courses %}<p><strong>{{ c.name }}</strong>{% if c.provider %} · {{ c.provider }}{% endif %}</p>{% endfor %}
+      {% elif name == "interests" %}<p>{{ data.interests|join(" · ") }}</p>{% endif %}
+    </section>{% endfor %}
+  </td>
+</tr></table>

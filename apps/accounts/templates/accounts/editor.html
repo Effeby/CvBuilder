@@ -1,0 +1,124 @@
+{% extends "accounts/base.html" %}
+{% block title %}Modifier votre CV · CV Studio{% endblock %}
+{% block page_name %}editor{% endblock %}
+{% block body_attributes %}data-cv-id="{{ cv_id }}"{% endblock %}
+{% block body %}
+<div class="app-shell editor-shell">
+  <header class="editor-topbar">
+    <a class="brand" href="/"><span class="brand-mark">cv</span> CV Studio</a>
+    <div class="editor-title">
+      <input id="cv-title" aria-label="Titre du CV" maxlength="120">
+      <span id="save-status">Chargement…</span>
+    </div>
+    <div class="editor-actions">
+      <button id="editor-save" class="button button-primary" type="button">Enregistrer</button>
+      <button id="editor-download" class="button button-quiet" type="button">Télécharger</button>
+    </div>
+  </header>
+  <main class="editor-workspace">
+    <aside class="editor-panel">
+      <nav class="editor-tabs" aria-label="Sections du CV">
+        <button type="button" class="editor-tab is-active" data-editor-tab="basics">Informations</button>
+        <button type="button" class="editor-tab" data-editor-tab="content">Contenu</button>
+        <button type="button" class="editor-tab" data-editor-tab="design">Style</button>
+      </nav>
+
+      <section class="editor-tab-panel" data-editor-panel="basics">
+        <h1>Informations personnelles</h1>
+        <div class="editor-grid">
+          <label>Prénom <input id="basics-first_name" autocomplete="given-name"></label>
+          <label>Nom <input id="basics-last_name" autocomplete="family-name"></label>
+          <label>Nom complet <input id="basics-name" autocomplete="name"></label>
+          <label>Titre professionnel <input id="basics-title"></label>
+          <label>Adresse e-mail <input id="basics-email" type="email" autocomplete="email"></label>
+          <label>Téléphone <input id="basics-phone" autocomplete="tel"></label>
+          <label>Date de naissance <input id="basics-birth_date" type="month"></label>
+          <label>Nationalité <input id="basics-nationality"></label>
+          <label>Adresse <input id="basics-address"></label>
+          <label>Code postal <input id="basics-postal_code"></label>
+          <label>Ville <input id="basics-city"></label>
+          <label>Lieu complet <input id="basics-location"></label>
+          <label>Situation personnelle <input id="basics-civil_status"></label>
+          <label>Permis de conduire <input id="basics-driving_license"></label>
+          <label>Site web <input id="basics-website" type="url"></label>
+          <label>LinkedIn <input id="basics-linkedin" type="url"></label>
+          <label class="photo-field">Photo
+            <input id="basics-photo" type="file" accept="image/jpeg,image/png,image/gif,image/webp">
+          </label>
+          <button id="basics-photo-remove" class="button button-quiet" type="button">Supprimer la photo</button>
+        </div>
+      </section>
+
+      <section class="editor-tab-panel" data-editor-panel="content" hidden>
+        <h1>Contenu du CV</h1>
+        <details open>
+          <summary>Profil</summary>
+          <label>Résumé<textarea id="section-summary" rows="7"></textarea></label>
+        </details>
+        <details>
+          <summary>Expériences professionnelles</summary>
+          <div id="section-experiences-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="experiences">Ajouter une expérience</button>
+        </details>
+        <details>
+          <summary>Formation</summary>
+          <div id="section-education-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="education">Ajouter une formation</button>
+        </details>
+        <details>
+          <summary>Compétences</summary>
+          <div id="section-skills-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="skills">Ajouter un groupe</button>
+        </details>
+        <details>
+          <summary>Langues</summary>
+          <div id="section-languages-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="languages">Ajouter une langue</button>
+        </details>
+        <details>
+          <summary>Projets / réalisations</summary>
+          <div id="section-projects-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="projects">Ajouter un projet</button>
+        </details>
+        <details>
+          <summary>Certifications</summary>
+          <div id="section-certifications-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="certifications">Ajouter une certification</button>
+        </details>
+        <details>
+          <summary>Cours</summary>
+          <div id="section-courses-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="courses">Ajouter un cours</button>
+        </details>
+        <details>
+          <summary>Centres d’intérêt</summary>
+          <div id="section-interests-editor" class="structured-section"></div>
+          <button type="button" class="button button-quiet add-section-item" data-section="interests">Ajouter un centre d’intérêt</button>
+        </details>
+      </section>
+
+      <section class="editor-tab-panel" data-editor-panel="design" hidden>
+        <h1>Couleur et police</h1>
+        <label>Couleur principale
+          <input id="setting-primary_color" type="color">
+        </label>
+        <label>Police
+          <select id="setting-font"></select>
+        </label>
+        <label>Taille du texte
+          <input id="setting-font_size" type="range" min="9" max="13" step="1">
+          <output id="font-size-output"></output>
+        </label>
+      </section>
+      <p id="editor-message" class="form-message" role="status" aria-live="polite"></p>
+    </aside>
+    <section class="editor-preview">
+      <div class="preview-toolbar">
+        <span>Aperçu en direct</span>
+        <button id="editor-refresh" class="button button-quiet" type="button">Actualiser</button>
+      </div>
+      <iframe id="editor-preview-frame" title="Aperçu du CV" sandbox></iframe>
+    </section>
+  </main>
+</div>
+{% endblock %}

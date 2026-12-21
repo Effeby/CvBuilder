@@ -1,0 +1,18 @@
+.cv-sidebar { display: flex; min-height: 270mm; color: #253044; }
+.sidebar { flex: 0 0 34%; padding: 12mm 8mm; color: #fff; background: var(--primary-color); }
+.sidebar h1 { margin: 0; color: #fff; font-size: 2em; line-height: 1.1; overflow-wrap: break-word; }
+.sidebar-role { margin: 2mm 0 0; color: #fff; font-weight: 700; }
+.sidebar-contact { margin: 6mm 0 0; padding: 0; list-style: none; overflow-wrap: break-word; }
+.sidebar-contact li { margin: 0 0 2mm; }
+.sidebar a { color: #fff; }
+.sidebar-section { margin-top: 8mm; break-inside: avoid; }
+.sidebar-section h2 { margin: 0 0 3mm; color: #fff; font-size: 1em; text-transform: uppercase; letter-spacing: .08em; }
+.sidebar-section p { margin: 0 0 2mm; }
+.main-content { flex: 1; padding: 12mm 10mm; }
+.main-section { margin: 0 0 7mm; }
+.main-section h2 { margin: 0 0 3mm; color: var(--primary-color); font-size: 1em; text-transform: uppercase; letter-spacing: .1em; }
+.main-section h3 { margin: 0; font-size: 1.05em; }
+.main-section p { margin-top: 1mm; }
+.main-section .item { margin: 0 0 4mm; break-inside: avoid; }
+.main-section .meta { color: var(--primary-color); font-size: .88em; font-weight: 700; text-transform: uppercase; }
+.main-section .org { color: #52606d; }

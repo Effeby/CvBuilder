@@ -1,0 +1,17 @@
+/* Shared print reset and page setup. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@page { size: A4; margin: 14mm var(--page-side); }
+:root {
+  --page-side: 16mm;
+  --space-section: 7mm;
+  --space-item: 4mm;
+}
+body { margin: 0; background: #fff; }
+.head { display: block; }
+
+/* L'espace avant une section est porté par le titre (élément de texte). */
+.sec h2 { margin-top: var(--space-section); -pdf-keep-with-next: true; }
+.item { page-break-inside: avoid; margin-bottom: var(--space-item); }

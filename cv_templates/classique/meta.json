@@ -1,0 +1,15 @@
+{
+  "layout": "single-column",
+  "tags": [
+    "classique"
+  ],
+  "is_premium": false,
+  "has_photo": false,
+  "formats": [
+    "pdf"
+  ],
+  "sort_order": 1,
+  "name": "Classique",
+  "description": "Sobre et lisible, avec un bandeau de couleur en en-tête.",
+  "slug": "classique"
+}

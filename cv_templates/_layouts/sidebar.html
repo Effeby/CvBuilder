@@ -1,0 +1,43 @@
+{% set b = data.basics %}
+<div class="cv-sidebar">
+  <aside class="sidebar">
+    <h1>{{ b.name }}</h1>
+    {% if b.title %}<p class="sidebar-role">{{ b.title }}</p>{% endif %}
+    <ul class="sidebar-contact">
+      {% for item in [b.email, b.phone, b.location] if item %}<li>{{ item }}</li>{% endfor %}
+      {% if b.website|safe_url %}<li><a href="{{ b.website|safe_url }}">{{ b.website|safe_url }}</a></li>{% endif %}
+      {% if b.linkedin|safe_url %}<li><a href="{{ b.linkedin|safe_url }}">LinkedIn</a></li>{% endif %}
+    </ul>
+    {% for name in sections if name in ["summary", "skills", "languages", "interests"] %}
+    <section class="sidebar-section">
+      <h2>{{ labels[name] }}</h2>
+      {% if name == "summary" %}<p>{{ data.summary }}</p>
+      {% elif name == "skills" %}
+        {% for group in data.skills %}<p><strong>{{ group.group }}</strong><br>{{ group["items"]|join(", ") }}</p>{% endfor %}
+      {% elif name == "languages" %}
+        {% for language in data.languages %}<p><strong>{{ language.name }}</strong>{% if language.level %} · {{ language.level }}{% endif %}</p>{% endfor %}
+      {% elif name == "interests" %}
+        <p>{{ data.interests|join(", ") }}</p>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </aside>
+  <main class="main-content">
+    {% for name in sections if name in ["experiences", "education", "certifications", "projects", "courses"] %}
+    <section class="main-section">
+      <h2>{{ labels[name] }}</h2>
+      {% if name == "experiences" %}
+        {% for e in data.experiences %}<article class="item"><p class="meta">{{ e.start|date_label }}{% if e.start %} – {% endif %}{% if e.current %}{{ labels.present }}{% else %}{{ e.end|date_label }}{% endif %}</p><h3>{{ e.role }}</h3>{% if e.company %}<p class="org">{{ e.company }}</p>{% endif %}{% if e.location %}<p>{{ e.location }}</p>{% endif %}{% if e.bullets %}<ul>{% for bullet in e.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}</article>{% endfor %}
+      {% elif name == "education" %}
+        {% for e in data.education %}<article class="item"><p class="meta">{{ e.start|date_label }}{% if e.start and e.end %} – {% endif %}{{ e.end|date_label }}</p><h3>{{ e.degree }}{% if e.field %}, {{ e.field }}{% endif %}</h3><p class="org">{{ e.school }}</p>{% if e.description %}<p>{{ e.description }}</p>{% endif %}</article>{% endfor %}
+      {% elif name == "certifications" %}
+        {% for c in data.certifications %}<article class="item"><p class="meta">{{ c.year|date_label }}</p><h3>{{ c.name }}</h3>{% if c.issuer %}<p class="org">{{ c.issuer }}</p>{% endif %}</article>{% endfor %}
+      {% elif name == "projects" %}
+        {% for p in data.projects %}<article class="item"><h3>{{ p.name }}</h3>{% if p.description %}<p>{{ p.description }}</p>{% endif %}{% if p.url|safe_url %}<p class="org"><a href="{{ p.url|safe_url }}">{{ p.url|safe_url }}</a></p>{% endif %}</article>{% endfor %}
+      {% elif name == "courses" %}
+        {% for c in data.courses %}<article class="item"><p class="meta">{{ c.start|date_label }}{% if c.start and c.end %} – {% endif %}{{ c.end|date_label }}</p><h3>{{ c.name }}</h3>{% if c.provider %}<p class="org">{{ c.provider }}</p>{% endif %}{% if c.description %}<p>{{ c.description }}</p>{% endif %}</article>{% endfor %}
+      {% endif %}
+    </section>
+    {% endfor %}
+  </main>
+</div>

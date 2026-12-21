@@ -1,0 +1,18 @@
+@page { size: A4; margin: 0; }
+body { width: 210mm; min-height: 297mm; margin: 0; background: #fff; color: #302e35; font-family: var(--font), "Helvetica Neue", Arial, sans-serif; font-size: var(--font-size); line-height: 1.45; }
+.page { width: 210mm; min-height: 297mm; border-collapse: collapse; table-layout: fixed; }
+.sidebar { width: 72mm; vertical-align: top; box-sizing: border-box; padding: 14mm 9mm; background: var(--primary-color); color: #fff; }
+.photo { display: block; width: 52mm; height: 52mm; margin-bottom: 8mm; border: 2mm solid rgba(255,255,255,.35); border-radius: 50%; object-fit: cover; }
+.sidebar h1 { margin: 0; font-size: 21pt; line-height: 1.05; text-transform: uppercase; }
+.role { margin: 3mm 0 0; font-size: 10pt; font-weight: 700; }
+.contact { margin-top: 8mm; font-size: 8.5pt; overflow-wrap: anywhere; }
+.contact p { margin: 0 0 2mm; }
+.content { width: 138mm; vertical-align: top; padding: 11mm 10mm 8mm; }
+.section { margin-bottom: 6mm; break-inside: avoid; }
+.section h2 { margin: 0 0 2.5mm; color: var(--primary-color); font-size: 9.5pt; letter-spacing: 1.6pt; text-transform: uppercase; border-bottom: .7pt solid #ddd5d0; padding-bottom: 1.5mm; }
+.item { margin-bottom: 3.5mm; break-inside: avoid; }
+.item h3 { margin: 0; font-size: 10.5pt; }
+.meta { margin: 0 0 1mm; color: var(--primary-color); font-size: 8pt; font-weight: 700; }
+.org { margin: .5mm 0 1mm; color: #77716f; }
+.item ul { margin: 1mm 0 0; padding-left: 4mm; }
+.pills span { display: inline-block; margin: 0 1.5mm 1.5mm 0; padding: 1mm 3mm; border-radius: 20mm; background: var(--primary-color); color: #fff; font-size: 8.5pt; }

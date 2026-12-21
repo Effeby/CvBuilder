@@ -1,0 +1,56 @@
+{% extends "accounts/base.html" %}
+{% block title %}Votre espace · CV Studio{% endblock %}
+{% block page_name %}home{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">cv</span> CV Studio</a>
+    <div class="topbar-actions">
+      <span id="user-email" class="user-email"></span>
+      <button id="logout-button" class="button button-quiet" type="button">Se déconnecter</button>
+    </div>
+  </header>
+  <main class="dashboard">
+    <div class="welcome-row">
+      <div>
+        <span class="eyebrow">Votre espace personnel</span>
+        <h1>Bienvenue<span id="user-name"></span> <span class="wave">👋</span></h1>
+        <p class="muted">Votre adresse e-mail est confirmée. Tout est prêt pour commencer.</p>
+      </div>
+      <div class="account-badge"><span class="status-dot"></span> Compte vérifié</div>
+    </div>
+    <section class="dashboard-hero">
+      <div class="hero-copy">
+        <span class="hero-kicker">Faites bonne impression</span>
+        <h2>Le prochain CV qui vous ressemble.</h2>
+        <p>Choisissez un modèle professionnel et mettez vos expériences en valeur. Votre espace est prêt à accueillir votre premier CV.</p>
+        <a class="button button-light" href="/modeles/">Découvrir les modèles <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="resume-art" aria-hidden="true">
+        <div class="resume-sheet">
+          <div class="resume-avatar"></div><span class="resume-line line-name"></span><span class="resume-line line-role"></span>
+          <span class="resume-section"></span><span class="resume-line line-wide"></span><span class="resume-line line-mid"></span>
+          <span class="resume-section second"></span><span class="resume-line line-wide"></span><span class="resume-line line-short"></span>
+        </div>
+        <span class="art-sparkle sparkle-one">✦</span><span class="art-sparkle sparkle-two">✳</span>
+      </div>
+    </section>
+    <section class="dashboard-note">
+      <div class="note-icon">✓</div>
+      <div><h3>Votre compte est activé</h3><p>Votre adresse est vérifiée et vous êtes connecté. Vous pouvez maintenant explorer CV Studio.</p></div>
+      <span class="note-arrow">↗</span>
+    </section>
+    <section class="saved-cvs-section" aria-labelledby="saved-cvs-title">
+      <div class="saved-cvs-heading">
+        <div>
+          <span class="eyebrow">Vos documents</span>
+          <h2 id="saved-cvs-title">Mes CV</h2>
+        </div>
+        <a class="button button-primary saved-cvs-create" href="/modeles/">Créer un CV</a>
+      </div>
+      <div id="saved-cv-list" class="saved-cv-grid" aria-live="polite"></div>
+    </section>
+    <p id="home-message" class="form-message" role="status" aria-live="polite"></p>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+body { font-family: var(--font), "Helvetica Neue", Arial, sans-serif; font-size: var(--font-size); line-height: 1.45; color: #1c2430; background: #fff; }
+a { color: var(--primary-color); text-decoration: none; }
+.head { padding: 1mm 0 3mm; margin-bottom: 3mm; border-bottom: 1pt solid var(--primary-color); }
+.head h1 { margin: 0; font-size: 2.5em; line-height: 1.08; font-weight: 800; letter-spacing: -.01em; }
+.head .role { margin: 2mm 0 0; font-size: 1.2em; font-weight: 700; color: var(--primary-color); }
+.contact { list-style: none; margin: 3.5mm 0 0; padding: 0; display: flex; flex-wrap: wrap; color: #4b5563; font-size: .92em; }
+.contact li { margin-right: 5mm; }
+.sec h2 { margin: 0 0 2mm; padding-bottom: 1mm; font-size: 1em; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; border-bottom: 1pt solid var(--primary-color); }
+.summary { margin: 0; color: #2f3b4a; }
+.item { break-inside: avoid; }
+.meta { margin: 0 0 .6mm; font-size: .85em; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--primary-color); }
+.item h3 { margin: 0; font-size: 1.07em; }
+.org { margin: 0; color: #4b5563; }
+.bullets { margin: 1.6mm 0 0; padding-left: 4.5mm; }
+.bullets li { margin-bottom: .8mm; }
+.group { margin: 0 0 2.5mm; }
+.group-name { margin: 0 0 1mm; font-weight: 700; }
+.pills { margin: 0; }
+.group .pills { margin-left: 0; }
+.pills span { display: inline-block; margin: 0 1.6mm 1.6mm 0; padding: .6mm 2.8mm; border: .9pt solid var(--primary-color); color: var(--primary-color); font-size: .92em; font-weight: 600; }
+@media screen { body { padding: 12mm var(--page-side); } }
+@media screen and (max-width: 600px) { body { padding: 7% 6%; } }
+.contact li { margin: 0 5mm 1mm 0; white-space: nowrap; }
+
+.head { padding: 1mm 0 0; margin: 0; }   /* plus de filet : celui du titre PROFIL suffit */
+
+.contact { list-style: none; margin: 3.5mm 0 0; padding: 0; color: #4b5563; font-size: .92em; }
+.contact li { margin: 0 5mm 1mm 0; padding: 0; white-space: nowrap; }
+
+.sec h2 { margin-bottom: 2mm; padding-bottom: 1mm; font-size: 1em; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; border-bottom: 1pt solid var(--primary-color); }
+.item { page-break-inside: avoid; }

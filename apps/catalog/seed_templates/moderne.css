@@ -1,0 +1,18 @@
+@page { size: A4; margin: 0; }
+body { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #2a3442; font-family: var(--font), "Helvetica Neue", Arial, sans-serif; font-size: var(--font-size); line-height: 1.45; }
+.header { position: relative; box-sizing: border-box; height: 67mm; padding: 14mm 16mm 12mm 66mm; background: var(--primary-color); color: #fff; }
+.photo { position: absolute; left: 15mm; top: 12mm; width: 43mm; height: 43mm; border: 2mm solid rgba(255,255,255,.9); border-radius: 50%; object-fit: cover; }
+.header h1 { margin: 0; font-size: 27pt; line-height: 1.05; text-transform: uppercase; letter-spacing: 1pt; }
+.role { margin: 4mm 0 0; font-size: 11pt; letter-spacing: 1pt; }
+.contact { margin-top: 5mm; font-size: 8.5pt; }
+.contact span { display: inline-block; margin-right: 4mm; }
+.body { padding: 10mm 16mm 8mm; }
+.summary { margin: 0 0 7mm; padding: 5mm 6mm; border-left: 2mm solid var(--primary-color); background: #f4f7f8; }
+.section { margin-bottom: 7mm; break-inside: avoid; }
+.section h2 { margin: 0 0 4mm; font-size: 10pt; color: var(--primary-color); letter-spacing: 1.8pt; text-transform: uppercase; }
+.item { margin: 0 0 4.5mm 5mm; padding-left: 5mm; border-left: .7pt solid #cad3dc; break-inside: avoid; }
+.item h3 { margin: 0; font-size: 10.5pt; }
+.meta { margin: 0 0 1mm; color: var(--primary-color); font-size: 8pt; font-weight: 700; text-transform: uppercase; }
+.org { margin: .5mm 0; color: #5e6b78; }
+.item ul { margin: 1.5mm 0 0; padding-left: 4mm; }
+.pills span { display: inline-block; margin: 0 1.5mm 1.5mm 0; padding: 1mm 3mm; border-radius: 20mm; background: var(--primary-color); color: #fff; font-size: 8.5pt; }

@@ -1,0 +1,26 @@
+{% extends "accounts/base.html" %}
+{% block title %}Vérifier votre adresse · CV Studio{% endblock %}
+{% block page_name %}verify{% endblock %}
+{% block body %}
+<main class="center-layout">
+  <a class="brand centered-brand" href="/"><span class="brand-mark">cv</span> CV Studio</a>
+  <section class="verify-card">
+    <div class="icon-orbit"><span class="mail-icon">✉</span></div>
+    <span class="eyebrow">Une dernière étape</span>
+    <h1>Vérifiez votre adresse e-mail</h1>
+    <p class="muted">Nous vous avons envoyé un code à 6 chiffres. Saisissez-le ci-dessous pour activer votre compte.</p>
+    <form id="verify-form" class="form-stack">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="code">Code de confirmation</label>
+      <input id="code" name="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000" aria-describedby="code-hint">
+      <span id="code-hint" class="field-hint">Le code expire après 10 minutes.</span>
+      <button class="button button-primary" type="submit">Confirmer et continuer <span aria-hidden="true">→</span></button>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+    <button id="resend-code" class="text-button" type="button">Renvoyer un code</button>
+    <p class="switch-copy">Vous avez déjà confirmé votre adresse ? <a href="/connexion/">Se connecter</a></p>
+  </section>
+  <p class="page-foot">Sécurisé par CV Studio <span>·</span> Votre code est à usage unique</p>
+</main>
+{% endblock %}

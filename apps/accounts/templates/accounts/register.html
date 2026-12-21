@@ -1,0 +1,36 @@
+{% extends "accounts/base.html" %}
+{% block title %}Créer un compte · CV Studio{% endblock %}
+{% block page_name %}register{% endblock %}
+{% block body %}
+<main class="auth-layout">
+  <section class="brand-panel">
+    <a class="brand" href="/"> <span class="brand-mark">cv</span> CV Studio</a>
+    <div class="brand-copy">
+      <span class="eyebrow">Votre prochain chapitre commence ici</span>
+      <h1>Un CV à votre image. Une carrière qui avance.</h1>
+      <p>Créez un profil professionnel clair, élégant et prêt à faire la différence.</p>
+    </div>
+    <div class="brand-foot"><span class="sparkle">✳</span> Votre talent mérite d’être remarqué.</div>
+  </section>
+  <section class="form-panel">
+    <div class="form-wrap">
+      <div class="mobile-brand"><span class="brand-mark">cv</span> CV Studio</div>
+      <span class="eyebrow">Rejoignez CV Studio</span>
+      <h2>Créez votre compte</h2>
+      <p class="muted">Quelques secondes vous séparent de votre prochain CV.</p>
+      <form id="register-form" class="form-stack">
+        <label for="full-name">Nom complet <span>(facultatif)</span></label>
+        <input id="full-name" name="full_name" type="text" autocomplete="name" maxlength="150" placeholder="Ex. Aïcha Koné">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com">
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="8 caractères minimum">
+        <button class="button button-primary" type="submit">Créer mon compte <span aria-hidden="true">→</span></button>
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="switch-copy">Vous avez déjà un compte ? <a href="/connexion/">Se connecter</a></p>
+      <p class="privacy-note">En continuant, vous recevrez un code de confirmation par e-mail.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

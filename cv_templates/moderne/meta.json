@@ -1,0 +1,15 @@
+{
+  "layout": "single-column",
+  "tags": [
+    "moderne"
+  ],
+  "is_premium": false,
+  "has_photo": false,
+  "formats": [
+    "pdf"
+  ],
+  "sort_order": 2,
+  "name": "Moderne",
+  "description": "Titres affirmés, compétences en étiquettes, une seule colonne.",
+  "slug": "moderne"
+}

@@ -1,0 +1,58 @@
+{% extends "accounts/base.html" %}
+{% block title %}Modèles de CV · CV Studio{% endblock %}
+{% block page_name %}templates{% endblock %}
+{% block body %}
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">cv</span> CV Studio</a>
+    <a class="button button-quiet" href="/">Retour à mon espace</a>
+  </header>
+  <main class="dashboard">
+    <span class="eyebrow">Le bon format pour votre parcours</span>
+    <h1 class="catalog-title">Modèles de CV</h1>
+    <p class="muted catalog-intro">Des mises en page soignées pour présenter votre expérience avec clarté.</p>
+    <section class="import-card" aria-labelledby="import-title-heading">
+      <div>
+        <span class="eyebrow">Déjà un CV ?</span>
+        <h2 id="import-title-heading">Importez votre CV PDF</h2>
+        <p class="muted">L’extraction est effectuée localement par notre API. Votre fichier n’est pas conservé après l’extraction et aucun OCR n’est utilisé. Vérifiez les informations proposées avant de créer votre CV.</p>
+      </div>
+      <form id="cv-import-form" class="import-form">
+        <label for="cv-import-file">Fichier PDF (5 Mo maximum)</label>
+        <input id="cv-import-file" name="file" type="file" accept=".pdf,application/pdf" required>
+        <button class="button button-primary" type="submit">Analyser le PDF</button>
+      </form>
+    </section>
+    <p id="import-message" class="form-message" role="status" aria-live="polite"></p>
+    <section id="import-review" class="import-review" hidden aria-labelledby="import-review-heading">
+      <div class="preview-heading">
+        <div><span class="eyebrow">Étape suivante</span><h2 id="import-review-heading">Vérifiez les données extraites</h2></div>
+      </div>
+      <ul id="import-warnings" class="import-warnings" aria-live="polite"></ul>
+      <label for="import-data">Données du CV (JSON modifiable)</label>
+      <textarea id="import-data" rows="18" spellcheck="false"></textarea>
+      <details class="import-raw">
+        <summary>Afficher le texte extrait du PDF</summary>
+        <pre id="import-raw-text"></pre>
+      </details>
+      <div class="import-create">
+        <label for="import-cv-title">Titre du CV</label>
+        <input id="import-cv-title" maxlength="120" required>
+        <label for="import-template">Modèle</label>
+        <select id="import-template" required></select>
+        <button id="create-imported-cv" class="button button-primary" type="button" disabled>Confirmer et créer le CV</button>
+      </div>
+    </section>
+    <nav id="template-categories" class="template-categories" aria-label="Catégories de modèles"></nav>
+    <div id="template-list" class="template-grid" aria-live="polite"></div>
+    <p id="home-message" class="form-message" role="status" aria-live="polite">Chargement des modèles…</p>
+    <section id="preview-panel" class="preview-panel" hidden>
+      <div class="preview-heading">
+        <div><span class="eyebrow">Aperçu en direct</span><h2 id="preview-title">Votre CV</h2></div>
+        <button id="download-pdf" class="button button-primary" type="button">Télécharger le PDF</button>
+      </div>
+      <iframe id="preview-frame" class="preview-frame" title="Aperçu de votre CV" sandbox></iframe>
+    </section>
+  </main>
+</div>
+{% endblock %}
