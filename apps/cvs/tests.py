@@ -5,11 +5,14 @@ from datetime import timedelta
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.tokens import default_token_generator
 from django.core import mail
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from django.utils import timezone
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
 from pypdf import PdfWriter
 from reportlab.pdfgen import canvas
 from rest_framework.test import APIClient, APITestCase
@@ -47,6 +50,32 @@ class BaseTest(APITestCase):
 class AuthTests(APITestCase):
     def setUp(self):
         cache.clear()
+
+    def test_password_reset_request_and_confirm(self):
+        user = get_user_model().objects.create_user(
+            "reset@example.com",
+            "OldPassword!x",
+            is_active=True,
+            is_email_verified=True,
+        )
+        request = self.client.post(
+            "/api/v1/auth/password-reset/request/",
+            {"email": "RESET@example.com"},
+            format="json",
+        )
+        self.assertEqual(request.status_code, 200)
+        self.assertEqual(len(mail.outbox), 1)
+
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+        token = default_token_generator.make_token(user)
+        confirm = self.client.post(
+            "/api/v1/auth/password-reset/confirm/",
+            {"uid": uid, "token": token, "new_password": "NewPassword!x"},
+            format="json",
+        )
+        self.assertEqual(confirm.status_code, 200)
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("NewPassword!x"))
 
     def test_register_login_me(self):
         r = self.client.post("/api/v1/auth/register/", {"email": "New@Example.com", "password": "S3cretPass!x"}, format="json")

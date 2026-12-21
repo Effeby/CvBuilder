@@ -63,6 +63,27 @@ class ResendVerificationResponseSerializer(serializers.Serializer):
     detail = serializers.CharField()
 
 
+class PasswordResetRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+    def validate_email(self, value):
+        return value.strip().lower()
+
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    new_password = serializers.CharField(write_only=True, style={"input_type": "password"})
+
+    def validate_new_password(self, value):
+        validate_password(value)
+        return value
+
+
+class PasswordResetResponseSerializer(serializers.Serializer):
+    detail = serializers.CharField()
+
+
 class VerifiedTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
         username_field = User.USERNAME_FIELD

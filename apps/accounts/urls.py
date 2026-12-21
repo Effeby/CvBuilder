@@ -9,5 +9,7 @@ urlpatterns = [
     path("auth/resend-verification/", views.ResendVerificationView.as_view(), name="auth-resend-verification"),
     path("auth/refresh/", views.RefreshView.as_view(), name="auth-refresh"),
     path("auth/logout/", views.LogoutView.as_view(), name="auth-logout"),
+    path("auth/password-reset/request/", views.PasswordResetRequestView.as_view(), name="password-reset-request"),
+    path("auth/password-reset/confirm/", views.PasswordResetConfirmView.as_view(), name="password-reset-confirm"),
     path("me/", views.MeView.as_view(), name="me"),
 ]

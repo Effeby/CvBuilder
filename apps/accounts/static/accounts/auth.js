@@ -223,6 +223,11 @@ async function loadSavedCvs() {
     const frame = document.createElement("iframe");
     frame.title = `Aperçu de ${cv.title}`;
     frame.sandbox = "";
+    frame.onload = () => {
+      const availableWidth = preview.clientWidth - 24;
+      const scale = Math.min(availableWidth / 794, 360 / 1123);
+      frame.style.transform = `translateX(-${397 * scale}px) scale(${scale})`;
+    };
     preview.append(frame);
 
     const body = document.createElement("div");
