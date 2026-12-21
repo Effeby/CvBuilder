@@ -9,6 +9,15 @@ body {
   font-size: var(--font-size);
   line-height: 1.42;
 }
+.page-background {
+  position: fixed;
+  left: 139mm;
+  top: 0;
+  width: 71mm;
+  height: 297mm;
+  background: #f2f5f8;
+  z-index: -1;
+}
 
 .header {
   width: 210mm;
