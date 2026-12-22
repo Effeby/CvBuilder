@@ -198,11 +198,16 @@ cssselect2==0.10.1 \
     --hash=sha256:25cc4494d55985d6a6da359be48da6ce98c28dcbafa2314c383ace3fc32ec868 \
     --hash=sha256:83b0d820ef589dabaf693289b647c2f5b410f76d285f56deba911ffa75a7b9d1
     # via svglib
+dj-database-url==3.2.0 \
+    --hash=sha256:4b8447805ee605ed2bc39fbf98a9d72425817501f5e3e54a5a5ad99323b376cf \
+    --hash=sha256:d610ee672c4648e2daa404c61e57bc60eb54440da188dfa9959df8516acc321e
+    # via -r requirements.in
 django==5.2.20 \
     --hash=sha256:37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57 \
     --hash=sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0
     # via
     #   -r requirements.in
+    #   dj-database-url
     #   django-cors-headers
     #   djangorestframework
     #   djangorestframework-simplejwt
@@ -229,6 +234,10 @@ djangorestframework-simplejwt==5.5.1 \
 drf-spectacular==0.30.0 \
     --hash=sha256:006cf5921ebe20a9bd24f7c846261ebbf78780be5961b0d6e87afaa82afd62ff \
     --hash=sha256:53e79e7ba00e240441b63c32273754a5368e4c2ab44a19f2595277cc1cd559c9
+    # via -r requirements.in
+gunicorn==27.0.1 \
+    --hash=sha256:378b26b9a38adcf4592f28828233c1716acc55e833ea06bf48719782efaa0d10 \
+    --hash=sha256:b1514965361c8b7e8107a80aa2a92636878df1ccfac6dd204a676426e04d9e3e
     # via -r requirements.in
 html5lib==1.1 \
     --hash=sha256:0d78f8fde1c230e99fe37986a60526d7049ed4bf8a9fadbad5f00e22e58e041d \
@@ -997,6 +1006,10 @@ webencodings==0.6.1 \
     #   cssselect2
     #   html5lib
     #   tinycss2
+whitenoise==6.12.0 \
+    --hash=sha256:f723ebb76a112e98816ff80fcea0a6c9b8ecde835f8ddda25df7a30a3c2db6ad \
+    --hash=sha256:fc5e8c572e33ebf24795b47b6a7da8da3c00cff2349f5b04c02f28d0cc5a3cc2
+    # via -r requirements.in
 xhtml2pdf==0.2.29 \
     --hash=sha256:396205c2dfced6810a075ce3d9f494341c585282c97db97b1ec18c5c3e3c0703 \
     --hash=sha256:f8e280eb74c6f1625e200623db126fcf5fb9c6a40027b4d05e38f73e5175c48d
