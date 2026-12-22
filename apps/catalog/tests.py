@@ -82,7 +82,8 @@ class SyncTemplatesTests(TestCase):
             self.assertIn(field, payload[0])
         self.assertEqual(payload[0]["export_formats"], ["pdf"])
         self.assertEqual(payload[0]["colors"], ["#222222", "#333333", "#444444", "#555555"])
-        self.assertIsNone(payload[0]["thumbnail_url"])
+        self.assertIn("/media/templates/thumbnails/", payload[0]["thumbnail_url"])
+        self.assertTrue(payload[0]["thumbnail_url"].endswith(".png"))
         self.assertEqual(client.get("/api/v1/templates/?tag=missing").json(), [])
 
     def test_categories_endpoint_lists_used_categories(self):

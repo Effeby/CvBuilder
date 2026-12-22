@@ -204,47 +204,7 @@ function setupLogin() {
 
 function setupPasswordReset() {
   const requestForm = document.querySelector("#password-reset-request-form");
-  const confirmForm = document.querySelector("#password-reset-confirm-form");
   const message = document.querySelector("#reset-message");
-  const title = document.querySelector("#reset-title");
-  const description = document.querySelector("#reset-description");
-  const params = new URLSearchParams(window.location.search);
-  const uid = params.get("reset_uid");
-  const token = params.get("reset_token");
-
-  if (uid && token) {
-    requestForm.hidden = true;
-    confirmForm.hidden = false;
-    title.textContent = "Créer un nouveau mot de passe";
-    description.textContent = "Choisissez un nouveau mot de passe sécurisé pour retrouver votre compte.";
-
-    confirmForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const password = document.querySelector("#new-password");
-      const confirmation = document.querySelector("#confirm-password");
-      if (password.value !== confirmation.value) {
-        showMessage(message, "Les deux mots de passe ne correspondent pas.", true);
-        confirmation.focus();
-        return;
-      }
-      const button = confirmForm.querySelector("button[type=submit]");
-      button.disabled = true;
-      showMessage(message, "Réinitialisation en cours…");
-      try {
-        await postJson("/auth/password-reset/confirm/", {
-          uid,
-          token,
-          new_password: password.value,
-        });
-        showMessage(message, "Mot de passe réinitialisé. Redirection…", false);
-        window.setTimeout(() => window.location.assign("/connexion/"), 900);
-      } catch (error) {
-        showMessage(message, error.message, true);
-        button.disabled = false;
-      }
-    });
-    return;
-  }
 
   requestForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -258,6 +218,49 @@ function setupPasswordReset() {
       });
       showMessage(message, data.detail);
       requestForm.hidden = true;
+    } catch (error) {
+      showMessage(message, error.message, true);
+      button.disabled = false;
+    }
+  });
+}
+
+function setupPasswordResetConfirm() {
+  const confirmForm = document.querySelector("#password-reset-confirm-form");
+  const message = document.querySelector("#reset-message");
+  const params = new URLSearchParams(window.location.search);
+  const uid = params.get("reset_uid");
+  const token = params.get("reset_token");
+  const resetEmail = params.get("reset_email");
+
+  if (!uid || !token) {
+    confirmForm.hidden = true;
+    showMessage(message, "Lien de réinitialisation invalide ou incomplet.", true);
+    return;
+  }
+
+  confirmForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const password = document.querySelector("#new-password");
+    const confirmation = document.querySelector("#confirm-password");
+    if (password.value !== confirmation.value) {
+      showMessage(message, "Les deux mots de passe ne correspondent pas.", true);
+      confirmation.focus();
+      return;
+    }
+    const button = confirmForm.querySelector("button[type=submit]");
+    button.disabled = true;
+    showMessage(message, "Réinitialisation en cours…");
+    try {
+      await postJson("/auth/password-reset/confirm/", {
+        uid,
+        token,
+        reset_email: resetEmail || undefined,
+        new_password: password.value,
+      });
+      confirmForm.hidden = true;
+      showMessage(message, "Mot de passe réinitialisé. Redirection…", false);
+      window.setTimeout(() => window.location.assign("/connexion/"), 900);
     } catch (error) {
       showMessage(message, error.message, true);
       button.disabled = false;
@@ -420,11 +423,16 @@ function setupCvImport(templates) {
   const form = document.querySelector("#cv-import-form");
   const message = document.querySelector("#import-message");
   const review = document.querySelector("#import-review");
-  const dataField = document.querySelector("#import-data");
   const titleField = document.querySelector("#import-cv-title");
   const templateField = document.querySelector("#import-template");
   const createButton = document.querySelector("#create-imported-cv");
   const fileField = document.querySelector("#cv-import-file");
+  const nameField = document.querySelector("#import-name");
+  const emailField = document.querySelector("#import-email");
+  const phoneField = document.querySelector("#import-phone");
+  const websiteField = document.querySelector("#import-website");
+  const summaryField = document.querySelector("#import-summary");
+  let extractedData = {};
   templateField.replaceChildren();
   for (const template of templates) {
     const option = document.createElement("option");
@@ -433,6 +441,42 @@ function setupCvImport(templates) {
     templateField.append(option);
   }
   createButton.disabled = templates.length === 0;
+
+  function currentImportData() {
+    const data = JSON.parse(JSON.stringify(extractedData));
+    data.basics = {
+      ...(data.basics || {}),
+      name: nameField.value.trim(),
+      email: emailField.value.trim(),
+      phone: phoneField.value.trim(),
+      website: websiteField.value.trim(),
+    };
+    data.summary = summaryField.value.trim();
+    return data;
+  }
+
+  async function refreshImportPreview() {
+    if (!templateField.value) return;
+    const previewFrame = document.querySelector("#import-preview-frame");
+    try {
+      const tokens = getTokens();
+      const preview = await authenticatedJson("/cvs/import/render-preview/", tokens.access, {
+        title: titleField.value.trim() || "CV importé",
+        template_id: templateField.value,
+        data: currentImportData(),
+      });
+      previewFrame.srcdoc = preview.html;
+    } catch (error) {
+      showMessage(message, error.message, true);
+    }
+  }
+
+  templateField.addEventListener("change", refreshImportPreview);
+  document.querySelector("#refresh-import-preview").addEventListener("click", refreshImportPreview);
+  titleField.addEventListener("change", refreshImportPreview);
+  for (const field of [nameField, emailField, phoneField, websiteField, summaryField]) {
+    field.addEventListener("change", refreshImportPreview);
+  }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -451,9 +495,16 @@ function setupCvImport(templates) {
         tokens.access,
         new FormData(form),
       );
-      dataField.value = JSON.stringify(result.data, null, 2);
-      const name = result.data.basics && result.data.basics.name;
+      extractedData = JSON.parse(JSON.stringify(result.data));
+      const basics = result.data.basics || {};
+      const name = basics.name;
       titleField.value = name ? `CV de ${name}` : "CV importé";
+      nameField.value = name || "";
+      emailField.value = basics.email || "";
+      phoneField.value = basics.phone || "";
+      websiteField.value = basics.website || basics.linkedin || "";
+      summaryField.value = result.data.summary || "";
+
       const warnings = document.querySelector("#import-warnings");
       warnings.replaceChildren();
       for (const warning of result.warnings) {
@@ -461,9 +512,30 @@ function setupCvImport(templates) {
         item.textContent = warning;
         warnings.append(item);
       }
-      document.querySelector("#import-raw-text").textContent = result.raw_text;
+
+      const sectionLabels = {
+        experiences: "Expériences",
+        education: "Formations",
+        skills: "Compétences",
+        languages: "Langues",
+        certifications: "Certifications",
+        projects: "Projets",
+        interests: "Intérêts",
+      };
+      const sectionSummary = document.querySelector("#import-section-summary");
+      sectionSummary.replaceChildren();
+      for (const [section, label] of Object.entries(sectionLabels)) {
+        const count = Array.isArray(result.data[section]) ? result.data[section].length : 0;
+        const chip = document.createElement("div");
+        chip.className = "import-section-chip";
+        const heading = document.createElement("strong");
+        heading.textContent = label;
+        chip.append(heading, document.createTextNode(`${count} élément${count > 1 ? "s" : ""} détecté${count > 1 ? "s" : ""}`));
+        sectionSummary.append(chip);
+      }
       review.hidden = false;
       createButton.disabled = templates.length === 0;
+      await refreshImportPreview();
       showMessage(
         message,
         templates.length
@@ -487,14 +559,7 @@ function setupCvImport(templates) {
 
   createButton.addEventListener("click", async () => {
     if (!titleField.reportValidity() || !templateField.reportValidity()) return;
-    let data;
-    try {
-      data = JSON.parse(dataField.value);
-    } catch {
-      showMessage(message, "Les données doivent être un JSON valide.", true);
-      dataField.focus();
-      return;
-    }
+    const data = currentImportData();
     createButton.disabled = true;
     showMessage(message, "Création du CV…");
     try {
@@ -560,6 +625,13 @@ async function setupTemplates() {
           image.src = template.thumbnail_url;
           image.alt = `Aperçu du modèle ${template.name}`;
           image.className = "template-thumbnail";
+          image.onerror = () => {
+            const placeholder = document.createElement("div");
+            placeholder.className = "template-placeholder";
+            placeholder.setAttribute("aria-hidden", "true");
+            placeholder.textContent = "cv";
+            image.replaceWith(placeholder);
+          };
           card.append(image);
         } else {
           const preview = document.createElement("div");
@@ -996,6 +1068,7 @@ if (page === "register") setupRegister();
 if (page === "verify") setupVerification();
 if (page === "login") setupLogin();
 if (page === "password-reset") setupPasswordReset();
+if (page === "password-reset-confirm") setupPasswordResetConfirm();
 if (page === "home") setupHome();
 if (page === "templates") setupTemplates();
 if (page === "editor") setupEditor();

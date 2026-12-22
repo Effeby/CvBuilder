@@ -1,11 +1,14 @@
 import json
 import re
+from io import BytesIO
 from pathlib import Path
 
+from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.db.models import Max
 from django.utils import timezone
+from PIL import Image, ImageDraw, ImageFont
 
 from apps.catalog.models import Category, Template, TemplateVersion
 
@@ -120,6 +123,16 @@ class Command(BaseCommand):
                     },
                 )
                 template.tags.set(categories)
+                if not options["dry_run"] and (
+                    not template.thumbnail
+                    or not template.thumbnail.storage.exists(template.thumbnail.name)
+                ):
+                    png = self._thumbnail(meta)
+                    template.thumbnail.save(
+                        f"{meta['slug']}-thumbnail.png",
+                        ContentFile(png),
+                        save=True,
+                    )
                 if unchanged:
                     self.stdout.write(f"{meta['name']} : inchangé (v{latest.version}).")
                     continue
@@ -135,3 +148,32 @@ class Command(BaseCommand):
                 version.full_clean()
                 version.save()
                 self.stdout.write(self.style.SUCCESS(f"{meta['name']} : version {version_number} publiée."))
+
+    @staticmethod
+    def _thumbnail(meta):
+        width, height = 460, 620
+        schema = _json(Path(TEMPLATES_DIR) / meta["slug"] / "settings_schema.json")
+        palette = schema.get("primary_color", {}).get("palette", ["#2563EB"])
+        color = palette[0] if palette else "#2563EB"
+        image = Image.new("RGB", (width, height), "#FFFFFF")
+        draw = ImageDraw.Draw(image)
+        try:
+            title_font = ImageFont.truetype("DejaVuSans-Bold.ttf", 24)
+            text_font = ImageFont.truetype("DejaVuSans.ttf", 14)
+        except OSError:
+            title_font = ImageFont.load_default()
+            text_font = title_font
+
+        draw.rectangle((40, 38, width - 40, 44), fill=color)
+        draw.text((40, 72), meta["name"].upper(), fill="#111827", font=title_font)
+        draw.rectangle((40, 118, width - 40, 122), fill="#D5D9DF")
+        y = 170
+        for label in ("PROFIL", "EXPÉRIENCE", "FORMATION", "COMPÉTENCES"):
+            draw.text((40, y), label, fill="#111827", font=text_font)
+            draw.rectangle((40, y + 30, width - 40, y + 34), fill="#D5D9DF")
+            draw.rectangle((40, y + 48, width - 40, y + 52), fill="#E5E7EB")
+            y += 102
+
+        output = BytesIO()
+        image.save(output, format="PNG")
+        return output.getvalue()
